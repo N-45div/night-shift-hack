@@ -22,8 +22,8 @@ function profile(config: SlowBleedConfig, patch: PatchAttempt, task: string) {
   const fixture = config.workerMode === "test-fixture";
   const output = resolve(config.runDir, leakId + "-tirion");
   const args = fixture ? [fileURLToPath(new URL("./fixture-worker.js", import.meta.url)), leakId] :
-    ["-C", worktree, "--writes-in=src", "--timeout", "180", "--result-file", output + ".json",
-      "-o", output + ".txt", "--prompt", task];
+    ["-C", worktree, "--prompt-permission-mode", "allow-and-record", "--timeout", "180",
+      "--result-file", output + ".json", "-o", output + ".txt", "--prompt", task];
   return createShellSubagentProfile({ id: config.workerMode, command: fixture ? process.execPath : tirionBinary(),
     args, cwd: ".", timeoutMs: 195_000 });
 }
