@@ -37,7 +37,8 @@ export async function probe(target: string, check: Reproducer, signal?: AbortSig
 // Fast probes amplify tiny GC and socket fluctuations when extrapolated to an hour.
 // Require the fitted change to exceed the instrument noise floor over the observed span.
 export function probeLimits(config: SlowBleedConfig, check: Reproducer, samples: TelemetrySample[]) {
-  const hours = (samples.at(-1)!.timestamp - samples[0].timestamp) / 3_600_000;
+  const last = samples.at(-1);
+  const hours = last ? (last.timestamp - samples[0].timestamp) / 3_600_000 : 0;
   if (!(hours > 0)) throw new Error("Probe has no measurable duration");
   const floor = check.minGrowth / hours;
   return { minRSquared: config.thresholds.minRSquared,

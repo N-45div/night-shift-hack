@@ -28,7 +28,9 @@ function slopes(f: LeakFinding, a?: PatchAttempt) {
 
 function diffView(diff: string) {
   const lines = diff.split("\n").map(line => {
-    const style = line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "";
+    let style = "";
+    if (line.startsWith("+")) style = "add";
+    else if (line.startsWith("-")) style = "del";
     return `<span class="${style}">${escape(line)}</span>`;
   });
   return `<details><summary>Unified git diff</summary><pre>${lines.join("\n")}</pre></details>`;
@@ -37,8 +39,9 @@ function diffView(diff: string) {
 function change(f: LeakFinding, data: MorningReportData) {
   const samples = data.confirmations[f.id];
   const after = data.state.attempts.find(a => a.leakId === f.id)?.after;
-  if (!samples?.length || !after) return "";
-  const hours = (samples.at(-1)!.timestamp - samples[0].timestamp) / 3600000;
+  const last = samples?.at(-1);
+  if (!last || !after) return "";
+  const hours = (last.timestamp - samples[0].timestamp) / 3_600_000;
   const growth = hours * after[f.check.signal].slope;
   const unit = f.check.signal === "heap" || f.check.signal === "external" ? "MB" : f.check.signal;
   return `<p>Probe growth ${growth.toFixed(3)} ${unit} · Noise floor ${f.check.minGrowth} ${unit}</p>`;

@@ -107,10 +107,12 @@ async function gatekeeper(state: ShiftCheckpoint, signal?: AbortSignal) {
   for (const patch of state.attempts) {
     signal?.throwIfAborted();
     if (patch.status !== "pending") continue;
-    const finding = state.findings.find(f => f.id === patch.leakId)!;
+    const finding = state.findings.find(f => f.id === patch.leakId);
+    if (!finding) throw new Error(`Missing finding for ${patch.leakId}`);
     const samples = await gatekeep(state.config, finding, patch, state.sonar, signal);
     save(state);
-    log(state, patch.status, `${finding.id} · ${patch.reason ?? `${samples.length} confirmation samples · ${patch.receiptId}`}`);
+    const outcome = patch.reason ?? `${samples.length} confirmation samples · ${patch.receiptId}`;
+    log(state, patch.status, `${finding.id} · ${outcome}`);
   }
 }
 

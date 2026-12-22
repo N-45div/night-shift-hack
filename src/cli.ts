@@ -84,6 +84,16 @@ function launch(args: string[], pause = false) {
   return { child, exited: once(child, "exit") };
 }
 
+function surgeonReady(path: string) {
+  if (!existsSync(path)) return false;
+  const { activeStep, completedSteps } = readJson<ShiftCheckpoint>(path);
+  if (activeStep !== "surgeon") return false;
+  if (!completedSteps.includes("watchman") || !completedSteps.includes("coroner")) {
+    throw new Error("Surgeon checkpoint was not reached");
+  }
+  return true;
+}
+
 async function pullPlug(id: string) {
   const { child, exited } = launch(["--worker-mode", "test-fixture", "--duration-minutes", "0.05",
     "--cycle-seconds", "1", "--requests-per-route", "4", "--shift-id", id], true);
@@ -91,9 +101,7 @@ async function pullPlug(id: string) {
   const deadline = Date.now() + 120_000;
   try {
     while (child.exitCode === null && child.signalCode === null && Date.now() < deadline) {
-      if (existsSync(path) && loadState(id).activeStep === "surgeon") {
-        const { completedSteps } = loadState(id);
-        if (!completedSteps.includes("watchman") || !completedSteps.includes("coroner")) break;
+      if (surgeonReady(path)) {
         if (!child.kill("SIGKILL")) throw new Error("Could not kill shift process");
         console.log(`SIGKILL sent to ${child.pid} during surgeon`);
         return;

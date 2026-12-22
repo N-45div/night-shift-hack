@@ -41,7 +41,8 @@ async function hit(url: string, route: Route) {
     await response.json();
     return;
   }
-  const reader = response.body!.getReader();
+  if (!response.body) throw new Error("Missing event stream body");
+  const reader = response.body.getReader();
   await reader.read();
   await reader.cancel();
 }

@@ -78,7 +78,8 @@ function recordDecision(config: SlowBleedConfig, finding: LeakFinding, patch: Pa
   const proof = createOmegaEvidenceProofReceipt({ surface: "slowbleed-gatekeeper", subject, checks, evidenceRefs,
     metrics: { signal: key, before: finding.before[key].slope, after: patch.after?.[key].slope ?? null },
     metadata: { scope: "local branch", sonar: patch.sonar?.reason ?? "not run" } });
-  const receiptId = proof.integrity!.digest;
+  if (!proof.integrity) throw new Error("Missing Omega proof integrity metadata");
+  const receiptId = proof.integrity.digest;
   writeJsonAtomic(join(config.runDir, finding.id + "-proof.json"), proof);
   // Omega execution evidence covers only performed checks. The proof retains skipped cloud checks.
   const receipt = createGroundTruthReceipt({ subject, checks: checks.filter(c => c.status !== "skipped"), evidenceRefs,
