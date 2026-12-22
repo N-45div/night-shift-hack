@@ -3,8 +3,8 @@ import { cpSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export function command(cwd: string, program: string, args: string[]) {
-  const result = spawnSync(program, args, { cwd, shell: false, encoding: "utf8", windowsHide: true,
+export function command(cwd: string, program: string, args: string[], env = process.env) {
+  const result = spawnSync(program, args, { cwd, env, shell: false, encoding: "utf8", windowsHide: true,
     timeout: 30_000, killSignal: "SIGKILL", maxBuffer: 4_194_304 });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(result.stderr || result.stdout || `${program} failed`);
@@ -28,5 +28,13 @@ export function materializeTargetGitRepo(destDir: string) {
 }
 
 export function runUnitTests(dir: string) {
-  return command(dir, process.execPath, ["--test", "server.test.mjs"]);
+  // Inheriting NODE_TEST_CONTEXT makes a nested node --test silently skip the suite.
+  const { PATH, SystemRoot, TEMP, TMP, HOME } = process.env;
+  const output = command(dir, process.execPath, ["--test", "--test-reporter=tap", "server.test.mjs"],
+    { PATH, SystemRoot, TEMP, TMP, HOME });
+  const total = /^# tests (\d+)\s*$/m.exec(output)?.[1];
+  if (!Number(total) || total !== /^# pass (\d+)\s*$/m.exec(output)?.[1]) {
+    throw new Error("LedgerFlow unit test run was empty or incomplete");
+  }
+  return output;
 }
