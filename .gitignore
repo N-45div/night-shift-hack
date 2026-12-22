@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.worktrees/
+.omega-tmp/
+*.log
+!runs/*.jsonl
+!runs/*.json
+!runs/*.log
+!reports/*.html
+!reports/*.md

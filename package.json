@@ -1,0 +1,33 @@
+{
+  "name": "slowbleed",
+  "version": "1.0.0",
+  "description": "Overnight memory, handle, and connection-leak soak crew built with Sonar Tirion, Future AGI Omega, and SonarQube Cloud.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "shift": "npm run build && node dist/src/cli.js shift",
+    "demo:crash": "npm run build && node dist/src/cli.js crash-demo",
+    "report": "npm run build && node dist/src/cli.js report"
+  },
+  "keywords": [
+    "nightshift",
+    "omega",
+    "tirion",
+    "sonarqube",
+    "soak-testing",
+    "memory-leak",
+    "ai-agents"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
