@@ -1,0 +1,121 @@
+{
+  "id": "memb_e8d297d668ae37b4376dc83e9c45d0c518af20ace28379ebe1f4ae08269f499d",
+  "fingerprint": "e8d297d668ae37b4376dc83e9c45d0c518af20ace28379ebe1f4ae08269f499d",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-23T08:55:07.613Z",
+  "snapshot": {
+    "id": "memv_6ed30e3a",
+    "fingerprint": "6ed30e3a",
+    "generatedAt": "2026-12-23T08:55:07.613Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_ed9750fe-5a41-4f5b-920c-08ee61849e84",
+        "updatedAt": "2026-12-23T08:55:07.612Z",
+        "fingerprint": "c06e40ea",
+        "metadata": {
+          "scope": "global",
+          "kind": "episodic",
+          "tags": [
+            "slowbleed",
+            "night-shift-day-2026-12-23",
+            "streams"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_82545d7c-b7a2-4a24-aa83-9fa078aae306",
+    "stats": {
+      "records": 1,
+      "blocks": 0,
+      "operations": 1
+    }
+  },
+  "records": [
+    {
+      "scope": "global",
+      "kind": "episodic",
+      "importance": 0.9,
+      "tags": [
+        "slowbleed",
+        "night-shift-day-2026-12-23",
+        "streams"
+      ],
+      "content": "/streams/events Disconnected event streams retain invoice listeners (confirmed_leak)",
+      "metadata": {
+        "shift": "night-shift-day-2026-12-23",
+        "slope": 184491.01526729017,
+        "rSquared": 0.9996923862995426,
+        "signal": "listeners"
+      },
+      "id": "mem_ed9750fe-5a41-4f5b-920c-08ee61849e84",
+      "createdAt": "2026-12-23T08:55:07.612Z",
+      "updatedAt": "2026-12-23T08:55:07.612Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_82545d7c-b7a2-4a24-aa83-9fa078aae306",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T08:55:07.613Z",
+      "memoryId": "mem_ed9750fe-5a41-4f5b-920c-08ee61849e84",
+      "after": {
+        "id": "mem_ed9750fe-5a41-4f5b-920c-08ee61849e84",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "/streams/events Disconnected event streams retain invoice listeners (confirmed_leak)",
+        "tags": [
+          "slowbleed",
+          "night-shift-day-2026-12-23",
+          "streams"
+        ],
+        "importance": 0.9,
+        "createdAt": "2026-12-23T08:55:07.612Z",
+        "updatedAt": "2026-12-23T08:55:07.612Z",
+        "metadata": {
+          "shift": "night-shift-day-2026-12-23",
+          "slope": 184491.01526729017,
+          "rSquared": 0.9996923862995426,
+          "signal": "listeners"
+        }
+      }
+    },
+    {
+      "id": "memop_3e791a5e-455a-42cf-b9e4-98338767de91",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T08:55:07.613Z",
+      "after": {
+        "id": "memv_6ed30e3a",
+        "fingerprint": "6ed30e3a",
+        "generatedAt": "2026-12-23T08:55:07.613Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_ed9750fe-5a41-4f5b-920c-08ee61849e84",
+            "updatedAt": "2026-12-23T08:55:07.612Z",
+            "fingerprint": "c06e40ea",
+            "metadata": {
+              "scope": "global",
+              "kind": "episodic",
+              "tags": [
+                "slowbleed",
+                "night-shift-day-2026-12-23",
+                "streams"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_82545d7c-b7a2-4a24-aa83-9fa078aae306",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    }
+  ]
+}

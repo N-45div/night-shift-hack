@@ -1,0 +1,72 @@
+[
+  {
+    "cycle": 0,
+    "timestamp": 1798016538138,
+    "requests": 4,
+    "pid": 20836,
+    "heapUsedMB": 7.367652893066406,
+    "externalMB": 4.021502494812012,
+    "listeners": 0,
+    "activeHandles": 5
+  },
+  {
+    "cycle": 1,
+    "timestamp": 1798016538232,
+    "requests": 9,
+    "pid": 20836,
+    "heapUsedMB": 7.591270446777344,
+    "externalMB": 4.021549224853516,
+    "listeners": 0,
+    "activeHandles": 5
+  },
+  {
+    "cycle": 2,
+    "timestamp": 1798016538330,
+    "requests": 14,
+    "pid": 20836,
+    "heapUsedMB": 7.611572265625,
+    "externalMB": 4.021549224853516,
+    "listeners": 0,
+    "activeHandles": 5
+  },
+  {
+    "cycle": 3,
+    "timestamp": 1798016538423,
+    "requests": 19,
+    "pid": 20836,
+    "heapUsedMB": 7.6122283935546875,
+    "externalMB": 4.021549224853516,
+    "listeners": 0,
+    "activeHandles": 5
+  },
+  {
+    "cycle": 4,
+    "timestamp": 1798016538517,
+    "requests": 24,
+    "pid": 20836,
+    "heapUsedMB": 7.614738464355469,
+    "externalMB": 4.021549224853516,
+    "listeners": 0,
+    "activeHandles": 5
+  },
+  {
+    "cycle": 5,
+    "timestamp": 1798016538613,
+    "requests": 29,
+    "pid": 20836,
+    "heapUsedMB": 7.614738464355469,
+    "externalMB": 4.021549224853516,
+    "listeners": 0,
+    "activeHandles": 5
+  },
+  {
+    "cycle": 6,
+    "timestamp": 1798016538710,
+    "requests": 34,
+    "pid": 20836,
+    "heapUsedMB": 7.6149139404296875,
+    "externalMB": 4.021549224853516,
+    "listeners": 0,
+    "activeHandles": 5
+  }
+]

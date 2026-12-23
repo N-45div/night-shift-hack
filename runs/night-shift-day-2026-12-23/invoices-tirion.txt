@@ -1,0 +1,5 @@
+Fixed `/invoices/create` by caching only invoice results instead of full request payloads. Retries still return the original invoice.
+
+- Only `src/invoices.mjs` changed (+2/−2).
+- Existing tests passed.
+- No commit created.

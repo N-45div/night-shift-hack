@@ -1,0 +1,65 @@
+{
+  "protocol": "omega-evidence-proof/v0",
+  "status": "passed",
+  "generatedAt": "2026-12-23T09:01:56.216Z",
+  "surface": "slowbleed-gatekeeper",
+  "subject": {
+    "kind": "patch",
+    "id": "slowbleed/fix-invoices-night-shift-day-2026-12-23",
+    "ref": "00ff6b84696a765a30b8115a1260fbd8d1e2f480"
+  },
+  "checks": [
+    {
+      "id": "unit-tests",
+      "status": "passed",
+      "assertions": [
+        "node --test --test-reporter=tap server.test.mjs passed"
+      ]
+    },
+    {
+      "id": "confirmation",
+      "status": "passed",
+      "assertions": [
+        "heap classified healthy on 7 samples"
+      ]
+    },
+    {
+      "id": "regression-test-factory",
+      "status": "passed",
+      "assertions": [
+        "generated-tests/invoices.leak.test.mjs failed on main and passed on slowbleed/fix-invoices-night-shift-day-2026-12-23"
+      ]
+    },
+    {
+      "id": "sonar-project",
+      "status": "passed",
+      "assertions": [
+        "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+      ]
+    }
+  ],
+  "evidenceRefs": {
+    "before": [
+      "invoices-reproducer.json"
+    ],
+    "tests": [
+      "invoices-tests.json"
+    ],
+    "after": [
+      "invoices-confirmation.json"
+    ]
+  },
+  "metrics": {
+    "signal": "heap",
+    "before": 24456.919993331507,
+    "after": 290.4390294052082
+  },
+  "metadata": {
+    "scope": "local branch",
+    "sonar": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed"
+  }
+}

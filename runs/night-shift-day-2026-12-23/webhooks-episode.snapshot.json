@@ -1,0 +1,121 @@
+{
+  "id": "memb_417b1dbc525897ca8b5f0a5660ffa9c94eb44f49b6865d3b51b9cfee59bfd851",
+  "fingerprint": "417b1dbc525897ca8b5f0a5660ffa9c94eb44f49b6865d3b51b9cfee59bfd851",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-23T08:55:09.605Z",
+  "snapshot": {
+    "id": "memv_d96cf32b",
+    "fingerprint": "d96cf32b",
+    "generatedAt": "2026-12-23T08:55:09.605Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_83cee547-2293-4713-b7d8-2e6c100d97b0",
+        "updatedAt": "2026-12-23T08:55:09.604Z",
+        "fingerprint": "3ddf542d",
+        "metadata": {
+          "scope": "global",
+          "kind": "episodic",
+          "tags": [
+            "slowbleed",
+            "night-shift-day-2026-12-23",
+            "webhooks"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_48cb531c-ced7-4778-9f92-7060e6104646",
+    "stats": {
+      "records": 1,
+      "blocks": 0,
+      "operations": 1
+    }
+  },
+  "records": [
+    {
+      "scope": "global",
+      "kind": "episodic",
+      "importance": 0.9,
+      "tags": [
+        "slowbleed",
+        "night-shift-day-2026-12-23",
+        "webhooks"
+      ],
+      "content": "/webhooks/dispatch Retry heartbeats outlive acknowledged webhooks (confirmed_leak)",
+      "metadata": {
+        "shift": "night-shift-day-2026-12-23",
+        "slope": 181403.01415866832,
+        "rSquared": 0.9998761375650409,
+        "signal": "handles"
+      },
+      "id": "mem_83cee547-2293-4713-b7d8-2e6c100d97b0",
+      "createdAt": "2026-12-23T08:55:09.604Z",
+      "updatedAt": "2026-12-23T08:55:09.604Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_48cb531c-ced7-4778-9f92-7060e6104646",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T08:55:09.605Z",
+      "memoryId": "mem_83cee547-2293-4713-b7d8-2e6c100d97b0",
+      "after": {
+        "id": "mem_83cee547-2293-4713-b7d8-2e6c100d97b0",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "/webhooks/dispatch Retry heartbeats outlive acknowledged webhooks (confirmed_leak)",
+        "tags": [
+          "slowbleed",
+          "night-shift-day-2026-12-23",
+          "webhooks"
+        ],
+        "importance": 0.9,
+        "createdAt": "2026-12-23T08:55:09.604Z",
+        "updatedAt": "2026-12-23T08:55:09.604Z",
+        "metadata": {
+          "shift": "night-shift-day-2026-12-23",
+          "slope": 181403.01415866832,
+          "rSquared": 0.9998761375650409,
+          "signal": "handles"
+        }
+      }
+    },
+    {
+      "id": "memop_43d7de3b-d2e7-4b13-a51d-eca3b9e035e2",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T08:55:09.605Z",
+      "after": {
+        "id": "memv_d96cf32b",
+        "fingerprint": "d96cf32b",
+        "generatedAt": "2026-12-23T08:55:09.605Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_83cee547-2293-4713-b7d8-2e6c100d97b0",
+            "updatedAt": "2026-12-23T08:55:09.604Z",
+            "fingerprint": "3ddf542d",
+            "metadata": {
+              "scope": "global",
+              "kind": "episodic",
+              "tags": [
+                "slowbleed",
+                "night-shift-day-2026-12-23",
+                "webhooks"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_48cb531c-ced7-4778-9f92-7060e6104646",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    }
+  ]
+}

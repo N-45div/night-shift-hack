@@ -1,0 +1,121 @@
+{
+  "id": "memb_51bf38d975216849150a7b249ac100b85d8c02b52e79001792a42722e4428ae8",
+  "fingerprint": "51bf38d975216849150a7b249ac100b85d8c02b52e79001792a42722e4428ae8",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-23T08:55:05.638Z",
+  "snapshot": {
+    "id": "memv_93746525",
+    "fingerprint": "93746525",
+    "generatedAt": "2026-12-23T08:55:05.637Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_ea5f312b-8f39-4a54-938c-a9b59d501c91",
+        "updatedAt": "2026-12-23T08:55:05.635Z",
+        "fingerprint": "ba9a9af7",
+        "metadata": {
+          "scope": "global",
+          "kind": "episodic",
+          "tags": [
+            "slowbleed",
+            "night-shift-day-2026-12-23",
+            "invoices"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_8e6dae5c-fa87-431f-803f-0b15bae61bd0",
+    "stats": {
+      "records": 1,
+      "blocks": 0,
+      "operations": 1
+    }
+  },
+  "records": [
+    {
+      "scope": "global",
+      "kind": "episodic",
+      "importance": 0.9,
+      "tags": [
+        "slowbleed",
+        "night-shift-day-2026-12-23",
+        "invoices"
+      ],
+      "content": "/invoices/create Idempotency cache retains full invoice payloads (confirmed_leak)",
+      "metadata": {
+        "shift": "night-shift-day-2026-12-23",
+        "slope": 24456.919993331507,
+        "rSquared": 0.9995071929835955,
+        "signal": "heap"
+      },
+      "id": "mem_ea5f312b-8f39-4a54-938c-a9b59d501c91",
+      "createdAt": "2026-12-23T08:55:05.635Z",
+      "updatedAt": "2026-12-23T08:55:05.635Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_8e6dae5c-fa87-431f-803f-0b15bae61bd0",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T08:55:05.637Z",
+      "memoryId": "mem_ea5f312b-8f39-4a54-938c-a9b59d501c91",
+      "after": {
+        "id": "mem_ea5f312b-8f39-4a54-938c-a9b59d501c91",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "/invoices/create Idempotency cache retains full invoice payloads (confirmed_leak)",
+        "tags": [
+          "slowbleed",
+          "night-shift-day-2026-12-23",
+          "invoices"
+        ],
+        "importance": 0.9,
+        "createdAt": "2026-12-23T08:55:05.635Z",
+        "updatedAt": "2026-12-23T08:55:05.635Z",
+        "metadata": {
+          "shift": "night-shift-day-2026-12-23",
+          "slope": 24456.919993331507,
+          "rSquared": 0.9995071929835955,
+          "signal": "heap"
+        }
+      }
+    },
+    {
+      "id": "memop_854de256-9297-4a72-8e3d-4a8a9fdcdb5d",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T08:55:05.637Z",
+      "after": {
+        "id": "memv_93746525",
+        "fingerprint": "93746525",
+        "generatedAt": "2026-12-23T08:55:05.637Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_ea5f312b-8f39-4a54-938c-a9b59d501c91",
+            "updatedAt": "2026-12-23T08:55:05.635Z",
+            "fingerprint": "ba9a9af7",
+            "metadata": {
+              "scope": "global",
+              "kind": "episodic",
+              "tags": [
+                "slowbleed",
+                "night-shift-day-2026-12-23",
+                "invoices"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_8e6dae5c-fa87-431f-803f-0b15bae61bd0",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    }
+  ]
+}

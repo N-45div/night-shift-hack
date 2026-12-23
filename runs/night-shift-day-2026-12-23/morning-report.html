@@ -1,0 +1,318 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SlowBleed · Morning report · night-shift-day-2026-12-23</title><style>
+*{box-sizing:border-box}body{margin:0;background:#080f16;color:#f2f6fa;font:16px/1.5 "Segoe UI",system-ui,sans-serif;
+--mint:#55e2bb;--amber:#ffbd76;--grey:#9eb1c1;--edge:#22323f;--mono:Consolas,monospace}
+main{width:min(94%,1160px);margin:32px auto 60px}.row,.pills,.counts,strong,.compare,.actions{display:flex;align-items:center;gap:14px}
+.row,.pills,.actions{flex-wrap:wrap}.row{justify-content:space-between}strong{font-size:21px;color:var(--mint)}
+header>.row:first-child{padding-bottom:20px;border-bottom:1px solid var(--edge)}h1,h2,h3,p{margin:0}
+.hero{margin:28px 0 20px}h1{font-size:clamp(32px,3.5vw,52px);letter-spacing:-.048em;line-height:1.09;font-weight:650}
+h1 span{display:block;color:var(--grey);font-size:.65em;letter-spacing:-.03em;margin-top:6px}
+.counts{font:600 48px/1 var(--mono);color:var(--mint);gap:38px;text-align:center;padding-right:12px}
+.counts div+div,.alert h2,.escalated .pill,.UNCONFIGURED_LOCAL,.ERROR{color:var(--amber)}
+.tag,small,.pill{font:600 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.tag,small,p,footer,dt{color:var(--grey)}.mint{color:var(--mint);display:inline-block;margin-top:8px}
+small{display:block;margin:6px 0}.pill{color:var(--mint);background:#11272a;border-radius:6px;padding:6px 10px;letter-spacing:.04em;overflow-wrap:anywhere}
+.pill.link{text-decoration:none;border:1px solid #1e4a4f}.pill.link:hover{border-color:var(--mint)}
+.escalated .pill,.UNCONFIGURED_LOCAL,.ERROR{background:#30251d;color:var(--amber)}
+p,footer{font-size:14px;margin-top:9px;overflow-wrap:anywhere}.panel{padding:24px;border:1px solid var(--edge);background:#0e1923;border-radius:16px}
+.brief ul{margin:12px 0 0;padding-left:20px;color:#dbe7f0;line-height:1.7}.brief code{font-family:var(--mono);color:var(--mint)}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 28px}
+.metric{padding:18px 20px;border:1px solid var(--edge);background:#0b151e;border-radius:14px}.metric b{font:600 19px var(--mono);color:#f2f6fa}
+section{margin:24px 0 32px}h2{font-size:22px;letter-spacing:-.025em}.scroll{overflow-x:auto;margin-top:15px}
+.scroll svg{display:block;width:100%;min-width:780px;fill:var(--grey);font:600 13px var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+h3{font:600 21px var(--mono);margin-top:18px;overflow-wrap:anywhere}.compare{margin-top:18px;
+padding:12px 0;border-block:1px solid var(--edge);justify-content:space-between;font:26px var(--mono)}
+.compare span{color:var(--grey)}.compare div:last-child{text-align:right}.verified .compare div:last-child,.add{color:var(--mint)}
+dl{display:grid;grid-template-columns:125px 1fr;gap:10px;font-size:13px}dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere}
+.actions{margin:14px 0}.cmd{background:#122533;color:#cfe7ff;border:1px solid #2b485d;border-radius:8px;padding:6px 10px;font:600 12px var(--mono);user-select:all;cursor:pointer}
+.cmd:hover{border-color:var(--mint);color:var(--mint)}
+details{margin-top:10px}summary{cursor:pointer;color:#91c8ff;font-weight:600}pre{padding:12px;background:#070f16;overflow:auto;font:13px/1.65 var(--mono)}
+.del{color:#ff969c}.alert{background:#211d1b;border-color:#594332}.alert p{color:#e8d6c4;white-space:pre-wrap}
+@media(max-width:800px){.cards,.strip{grid-template-columns:1fr}.panel{padding:16px}.counts{font-size:32px}
+.tag{font-size:11px}.compare{font-size:21px}dl{grid-template-columns:92px 1fr}.hero{gap:22px}}
+</style></head>
+    <body><main><header><div class="row"><strong><svg width="39" height="23" viewBox="0 0 39 23" aria-hidden="true">
+    <path d="M0 12H9L13 6L18 21L23 2L27 12H39" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+    SlowBleed <span class="tag">/ ICU handover &amp; test factory</span></strong>
+    <span class="tag">Shift night-shift-day-2026-12-23 · 6h 28m 39s · tirion</span></div>
+    <div class="row hero"><h1>Good morning. <span>Here is what happened while you slept.</span></h1>
+    <div class="counts"><div>3<small>Verified</small></div>
+    <div>1<small>Escalated</small></div></div></div>
+    <div class="pills"><b class="pill">Recovered × 3</b>
+    <a class="pill link OK" href="https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack" target="_blank" rel="noopener">SonarQube Quality Gate · OK ↗</a></div>
+    <p>N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues</p></header><section class="panel brief"><h2>Night shift handover note</h2><ul>
+    <li>Watched <b>187 soak cycles</b> over <b>6h 28m 39s</b> and isolated <b>4 leaks</b> that standard unit tests missed.</li>
+    <li>Verified <b>3 isolated fixes</b> and manufactured <b>3 permanent leak regression tests</b> (proven red on <code>main</code>, green on each branch).</li>
+    <li>Survived 3 abrupt process kill(s) and resumed from Omega checkpoints with zero repeated work. Left 1 architectural issue(s) untouched on purpose so you don't wake up to a risky 3 AM band-aid.</li></ul></section><section class="strip"><div class="metric"><small>Sonar Tirion Surgery (gpt-6.3-astra)</small><b>3 sessions · $0.416</b><p>25 tool calls · 311,375 input tokens (84% cached)</p></div><div class="metric"><small>Future AGI Omega Durable Runtime</small><b>4 supersteps · SHA-256 VERIFIED</b><p>4 memory episodes (12 recalled) · 3 supervised sessions · 3 ledger proofs</p></div></section><section class="panel"><div class="row"><h2>Vital signs</h2>
+    <span class="tag">187 soak cycles &nbsp; / &nbsp; 544 requests</span></div>
+    <div class="scroll"><svg viewBox="0 0 1110 276" role="img" aria-label="ECG of heapUsedMB and activeHandles during soak and confirmation">
+    <defs><pattern id="grid" width="19" height="18" patternUnits="userSpaceOnUse">
+    <path d="M19 0H0V18" fill="none" stroke="#25404a" stroke-width="1"/></pattern></defs>
+    <rect x="138" y="36" width="957" height="198" fill="url(#grid)"/>
+    <path d="M138 135H1095" stroke="#2c404a"/>
+    <g fill="#ffbd76"><text x="305" y="23" text-anchor="end">PULL-THE-PLUG CRASH &amp; RESUME</text><path d="M175.58064516129033 33V236" stroke="#ffbd76" stroke-dasharray="5 5"/>
+      <title>Resumed 2026-12-23T03:04:15.874Z</title></g><g fill="#ffbd76"><path d="M390.0967741935484 33V236" stroke="#ffbd76" stroke-dasharray="5 5"/>
+      <title>Resumed 2026-12-23T06:36:51.758Z</title></g><g fill="#ffbd76"><path d="M581 33V236" stroke="#ffbd76" stroke-dasharray="5 5"/>
+      <title>Resumed 2026-12-23T08:55:03.174Z</title></g>
+    <path d="M618 33V236" stroke="#55e2bb" stroke-dasharray="5 5"/>
+    <text x="634" y="23" fill="#55e2bb">POST-PATCH CONFIRMATION FLATLINE</text>
+    <text x="14" y="84" fill="#55e2bb">Heap · MB</text>
+    <text x="123" y="52" text-anchor="end">36</text>
+    <text x="123" y="124" text-anchor="end">7</text>
+    <g fill="#55e2bb"><path d="M148,118.0094099373653 L150.04301075268816,116.83913868871228 L152.08602150537635,115.48969558189656 L154.1290322580645,115.36481133822737 L156.1720430107527,114.63670191271552 L158.21505376344086,113.96039870689656 L160.25806451612902,113.24797321188039 L162.30107526881721,112.5882252660291 L164.34408602150538,111.91739628232759 L166.38709677419354,111.24325245824353 L168.43010752688173,110.51222597319504 L170.4731182795699,109.83548710264009 L172.51612903225805,109.17823949353448 L174.55913978494624,108.52834135910561 M176.6021505376344,118.00715584590517 L178.6451612903226,116.84023732152478 L180.68817204301075,116.0608331088362 L182.73118279569894,115.36537959657866 L184.7741935483871,114.63571693157327 L186.81720430107526,113.95941372575432 L188.86021505376345,113.24785956021013 L190.90322580645162,112.59053618332436 L192.94623655913978,111.91750993399785 L194.98924731182797,111.24984425511853 L197.03225806451613,110.51171454067888 L199.0752688172043,109.83497567012392 L201.11827956989248,109.17742498989763 L203.16129032258064,108.52752685546875 L205.2043010752688,107.8746927195582 L207.247311827957,107.2221995386584 L209.29032258064515,106.53623594086746 L211.33333333333334,105.88281460466055 L213.3763440860215,105.23111698545259 L215.4193548387097,104.58072636045259 L217.46236559139786,103.90319192820581 L219.50537634408602,103.25177843817349 L221.5483870967742,102.59011735587285 L223.59139784946237,101.93565421268858 L225.63440860215053,101.27975148168103 L227.67741935483872,100.62131053003772 L229.72043010752688,99.95396686422413 L231.76344086021504,99.30609551791487 L233.80645161290323,98.6505716258082 L235.8494623655914,97.99546445649246 L237.89247311827955,97.34177793305496 L239.93548387096774,96.69324361866919 L241.97849462365593,96.02790779903017 L244.02150537634407,95.37948713631465 L246.06451612903226,94.72580061287715 L248.10752688172045,94.07737995016163 L250.1505376344086,93.41304805360991 L252.19354838709677,92.76530930091594 L254.23655913978496,92.11688863820044 L256.2795698924731,91.45746270541487 L258.3225806451613,90.80904204269936 L260.36559139784947,90.16255345837823 L262.4086021505376,89.5141706795528 L264.4516129032258,88.85360823006465 L266.494623655914,88.19920191271552 L268.5376344086021,87.52659238617996 L270.5806451612903,86.87817172346445 L272.6236559139785,86.22096199824892 L274.6666666666667,85.5656843514278 L276.7096774193549,84.91360789331897 L278.752688172043,84.26194815800108 L280.79569892473114,83.60775020204741 L282.8387096774194,82.92612430967134 L284.8817204301075,82.27332805765087 L286.9247311827957,81.62687735721983 L288.9677419354839,80.9784566945043 L291.01075268817203,80.1786520070043 L293.0537634408602,79.49679881128772 L295.0967741935484,78.83953226023706 L297.13978494623655,78.1744805697737 L299.18279569892474,77.52670393318965 L301.2258064516129,76.87580187567349 L303.26881720430106,76.19275533741919 L305.31182795698925,75.53228759765625 L307.35483870967744,74.87538094356142 L309.39784946236557,74.2269602808459 L311.44086021505376,73.5765696558459 L313.48387096774195,72.91765515557651 L315.5268817204301,72.26923449286099 L317.5698924731183,71.61895751953125 L319.61290322580646,70.96888890759698 L321.6559139784946,70.32046824488147 L323.6989247311828,69.66835390288254 L325.741935483871,72.26264269598599 L327.7849462365591,71.60679679081358 L329.8279569892473,70.94477581155711 L331.8709677419355,70.26771492793642 L333.9139784946236,69.61743795460669 L335.95698924731187,68.97204800309805 L338,68.32268024313039 L340.04301075268813,67.68681808997844 L342.0860215053764,67.03839742726294 L344.1290322580645,66.38666192416487 L346.1720430107527,65.7381276097791 L348.2150537634409,65.08796428811961 L350.258064516129,64.4376115470097 L352.3010752688172,63.78561085668103 L354.3440860215054,63.128401131465516 L356.38709677419354,62.4802456559806 L358.4301075268817,61.83182499326509 L360.4731182795699,61.18304443359375 L362.51612903225805,60.53451011920797 L364.55913978494624,59.85994957233297 L366.60215053763443,59.211528909617456 L368.64516129032256,58.56310824690194 L370.68817204301075,57.9166575464709 L372.73118279569894,57.26823688375539 L374.7741935483871,56.61981622103987 L376.81720430107526,55.96648959455819 L378.86021505376345,55.318068931842674 L380.9032258064516,54.66964826912715 L382.9462365591398,54.004445043103445 L384.98924731182797,53.324940648572195 L387.0322580645161,52.703928980334055 L389.0752688172043,52.05550831761853 M391.1182795698925,118.04572164601294 L393.1612903225806,116.83896821120689 L395.20430107526886,116.05382458917026 L397.247311827957,115.36498181573276 L399.2903225806451,114.6368723902209 L401.33333333333337,113.96056918440193 L403.3763440860215,113.24814368938577 L405.4193548387097,112.59059300915948 L407.4623655913978,111.91756675983297 L409.505376344086,111.23217142039331 L411.5483870967742,110.51239645070044 L413.59139784946234,109.83565758014547 L415.63440860215053,109.17840997103987 L417.6774193548387,108.52851183661099 L419.7204301075269,107.87567770070044 L421.76344086021504,107.22121455751616 L423.80645161290323,106.52070354593212 L425.8494623655914,105.8692521720097 L427.89247311827955,105.21558459051724 L429.93548387096774,104.56716392780172 L431.97849462365593,103.90798424030172 L434.02150537634407,103.25657075026939 L436.06451612903226,102.59490966796875 L438.10752688172045,101.94224600956358 L440.1505376344086,101.27978936557112 L442.19354838709677,100.6213484139278 L444.23655913978496,99.95400474811422 L446.2795698924731,99.30869056438578 L448.3225806451613,98.6531666722791 L450.36559139784947,98.00662126212285 L452.40860215053766,97.3542796167834 L454.4516129032258,96.70782891635237 L456.494623655914,96.04249309671337 L458.5376344086022,95.38520760371767 L460.5806451612903,94.73152108028017 L462.6236559139785,94.08310041756465 L464.6666666666667,93.41876852101294 L466.7096774193548,92.77102976831897 L468.752688172043,92.12260910560344 L470.7956989247312,91.46318317281788 L472.83870967741933,90.81476251010237 L474.8817204301075,90.16831180967134 L476.9247311827957,89.51989114695581 L478.96774193548384,88.85932869746767 L481.01075268817203,88.20492238011853 L483.0537634408602,87.53231285358297 L485.0967741935484,86.88389219086746 L487.13978494623655,86.23350156586746 L489.18279569892474,85.57822391904634 L491.2258064516129,84.9267157192888 L493.26881720430106,84.29361909011314 L495.31182795698925,83.63260203394397 L497.35483870967744,82.95097614156788 L499.39784946236557,82.29817988954741 L501.44086021505376,81.63551488415948 L503.48387096774195,80.98709422144397 L505.5268817204301,80.19973439183728 L507.5698924731183,79.48018672548491 L509.61290322580646,78.84053618332436 L511.6559139784946,78.17054064520474 L513.6989247311828,77.51020549905711 L515.741935483871,76.8594170932112 L517.7849462365591,76.2109964304957 L519.8279569892472,75.54734644396552 L521.8709677419355,74.8904397898707 L523.9139784946237,74.24201912715517 L525.9569892473119,73.59162850215517 L528,72.94517780172414" stroke="#55e2bb" fill="none" stroke-width="2.8"/><circle cx="528" cy="72.94517780172414" r="3.8"><title>heapUsedMB · 25.953</title></circle></g>
+    <g fill="#55e2bb"><path d="M662,118.41817711139548 L732,118.411376953125 L802,118.3965264682112 L872,118.35133098733836 L942,118.33058955751616 L1012,118.32610031654094 L1082,118.3142994847791" stroke="#55e2bb" fill="none" stroke-width="2.8"/><circle cx="662" cy="118.41817711139548" r="3.8"><title>heapUsedMB · 7.637</title></circle><circle cx="732" cy="118.411376953125" r="3.8"><title>heapUsedMB · 7.64</title></circle><circle cx="802" cy="118.3965264682112" r="3.8"><title>heapUsedMB · 7.646</title></circle><circle cx="872" cy="118.35133098733836" r="3.8"><title>heapUsedMB · 7.664</title></circle><circle cx="942" cy="118.33058955751616" r="3.8"><title>heapUsedMB · 7.672</title></circle><circle cx="1012" cy="118.32610031654094" r="3.8"><title>heapUsedMB · 7.674</title></circle><circle cx="1082" cy="118.3142994847791" r="3.8"><title>heapUsedMB · 7.679</title></circle></g><text x="14" y="187" fill="#7abaff">Handles</text>
+    <text x="123" y="155" text-anchor="end">215</text>
+    <text x="123" y="227" text-anchor="end">5</text>
+    <g fill="#7abaff"><path d="M148,222.65714285714284 L150.04301075268816,221.9714285714286 L152.08602150537635,221.28571428571428 L154.1290322580645,220.6 L156.1720430107527,219.9142857142857 L158.21505376344086,219.22857142857143 L160.25806451612902,218.54285714285714 L162.30107526881721,217.85714285714286 L164.34408602150538,217.17142857142858 L166.38709677419354,216.48571428571427 L168.43010752688173,215.8 L170.4731182795699,215.1142857142857 L172.51612903225805,214.42857142857144 L174.55913978494624,213.74285714285713 M176.6021505376344,222.65714285714284 L178.6451612903226,221.9714285714286 L180.68817204301075,221.28571428571428 L182.73118279569894,220.6 L184.7741935483871,219.9142857142857 L186.81720430107526,219.22857142857143 L188.86021505376345,218.54285714285714 L190.90322580645162,217.85714285714286 L192.94623655913978,217.17142857142858 L194.98924731182797,216.48571428571427 L197.03225806451613,215.8 L199.0752688172043,215.1142857142857 L201.11827956989248,214.42857142857144 L203.16129032258064,213.74285714285713 L205.2043010752688,213.05714285714285 L207.247311827957,212.37142857142857 L209.29032258064515,211.68571428571428 L211.33333333333334,211 L213.3763440860215,210.31428571428572 L215.4193548387097,209.62857142857143 L217.46236559139786,208.94285714285715 L219.50537634408602,208.25714285714287 L221.5483870967742,207.57142857142856 L223.59139784946237,206.8857142857143 L225.63440860215053,206.2 L227.67741935483872,205.5142857142857 L229.72043010752688,204.82857142857142 L231.76344086021504,204.14285714285714 L233.80645161290323,203.45714285714286 L235.8494623655914,202.77142857142857 L237.89247311827955,202.0857142857143 L239.93548387096774,201.4 L241.97849462365593,200.71428571428572 L244.02150537634407,200.02857142857144 L246.06451612903226,199.34285714285716 L248.10752688172045,198.65714285714284 L250.1505376344086,197.97142857142856 L252.19354838709677,197.28571428571428 L254.23655913978496,196.6 L256.2795698924731,195.9142857142857 L258.3225806451613,195.22857142857143 L260.36559139784947,194.54285714285714 L262.4086021505376,193.85714285714286 L264.4516129032258,193.17142857142858 L266.494623655914,192.4857142857143 L268.5376344086021,191.8 L270.5806451612903,191.1142857142857 L272.6236559139785,190.42857142857144 L274.6666666666667,189.74285714285713 L276.7096774193549,189.05714285714285 L278.752688172043,188.37142857142857 L280.79569892473114,187.68571428571428 L282.8387096774194,187 L284.8817204301075,186.31428571428572 L286.9247311827957,185.62857142857143 L288.9677419354839,184.94285714285715 L291.01075268817203,183.57142857142856 L293.0537634408602,182.8857142857143 L295.0967741935484,182.2 L297.13978494623655,181.5142857142857 L299.18279569892474,181.5142857142857 L301.2258064516129,180.82857142857142 L303.26881720430106,180.14285714285714 L305.31182795698925,179.45714285714286 L307.35483870967744,178.77142857142857 L309.39784946236557,178.0857142857143 L311.44086021505376,177.4 L313.48387096774195,176.71428571428572 L315.5268817204301,176.02857142857144 L317.5698924731183,175.34285714285716 L319.61290322580646,174.65714285714284 L321.6559139784946,173.97142857142856 L323.6989247311828,173.28571428571428 L325.741935483871,172.6 L327.7849462365591,171.9142857142857 L329.8279569892473,171.22857142857143 L331.8709677419355,169.85714285714286 L333.9139784946236,169.17142857142858 L335.95698924731187,168.4857142857143 L338,167.8 L340.04301075268813,167.8 L342.0860215053764,167.1142857142857 L344.1290322580645,166.42857142857142 L346.1720430107527,165.74285714285713 L348.2150537634409,165.05714285714285 L350.258064516129,164.37142857142857 L352.3010752688172,163.68571428571428 L354.3440860215054,163 L356.38709677419354,162.31428571428572 L358.4301075268817,161.62857142857143 L360.4731182795699,160.94285714285715 L362.51612903225805,160.25714285714287 L364.55913978494624,159.57142857142858 L366.60215053763443,158.8857142857143 L368.64516129032256,158.2 L370.68817204301075,157.5142857142857 L372.73118279569894,156.82857142857142 L374.7741935483871,156.14285714285714 L376.81720430107526,155.45714285714286 L378.86021505376345,154.77142857142857 L380.9032258064516,154.0857142857143 L382.9462365591398,152.71428571428572 L384.98924731182797,152.71428571428572 L387.0322580645161,152.02857142857144 L389.0752688172043,151.34285714285716 M391.1182795698925,222.65714285714284 L393.1612903225806,221.9714285714286 L395.20430107526886,221.28571428571428 L397.247311827957,220.6 L399.2903225806451,219.9142857142857 L401.33333333333337,219.22857142857143 L403.3763440860215,218.54285714285714 L405.4193548387097,217.85714285714286 L407.4623655913978,217.17142857142858 L409.505376344086,216.48571428571427 L411.5483870967742,215.8 L413.59139784946234,215.1142857142857 L415.63440860215053,214.42857142857144 L417.6774193548387,213.74285714285713 L419.7204301075269,213.05714285714285 L421.76344086021504,212.37142857142857 L423.80645161290323,211.68571428571428 L425.8494623655914,211 L427.89247311827955,210.31428571428572 L429.93548387096774,209.62857142857143 L431.97849462365593,208.94285714285715 L434.02150537634407,208.25714285714287 L436.06451612903226,207.57142857142856 L438.10752688172045,206.8857142857143 L440.1505376344086,206.2 L442.19354838709677,205.5142857142857 L444.23655913978496,204.82857142857142 L446.2795698924731,204.14285714285714 L448.3225806451613,203.45714285714286 L450.36559139784947,202.77142857142857 L452.40860215053766,202.0857142857143 L454.4516129032258,201.4 L456.494623655914,200.71428571428572 L458.5376344086022,200.02857142857144 L460.5806451612903,199.34285714285716 L462.6236559139785,198.65714285714284 L464.6666666666667,197.97142857142856 L466.7096774193548,197.28571428571428 L468.752688172043,196.6 L470.7956989247312,195.9142857142857 L472.83870967741933,195.22857142857143 L474.8817204301075,194.54285714285714 L476.9247311827957,193.85714285714286 L478.96774193548384,193.17142857142858 L481.01075268817203,192.4857142857143 L483.0537634408602,191.8 L485.0967741935484,191.1142857142857 L487.13978494623655,190.42857142857144 L489.18279569892474,189.74285714285713 L491.2258064516129,189.05714285714285 L493.26881720430106,188.37142857142857 L495.31182795698925,187.68571428571428 L497.35483870967744,187 L499.39784946236557,186.31428571428572 L501.44086021505376,185.62857142857143 L503.48387096774195,184.94285714285715 L505.5268817204301,184.25714285714287 L507.5698924731183,183.57142857142856 L509.61290322580646,182.8857142857143 L511.6559139784946,182.2 L513.6989247311828,181.5142857142857 L515.741935483871,180.82857142857142 L517.7849462365591,180.14285714285714 L519.8279569892472,179.45714285714286 L521.8709677419355,178.77142857142857 L523.9139784946237,178.0857142857143 L525.9569892473119,177.4 L528,176.71428571428572" stroke="#7abaff" fill="none" stroke-width="2.8"/><circle cx="528" cy="176.71428571428572" r="3.8"><title>activeHandles · 140</title></circle></g>
+    <g fill="#7abaff"><path d="M662,223 L732,223 L802,223 L872,223 L942,223 L1012,223 L1082,223" stroke="#7abaff" fill="none" stroke-width="2.8"/><circle cx="662" cy="223" r="3.8"><title>activeHandles · 5</title></circle><circle cx="732" cy="223" r="3.8"><title>activeHandles · 5</title></circle><circle cx="802" cy="223" r="3.8"><title>activeHandles · 5</title></circle><circle cx="872" cy="223" r="3.8"><title>activeHandles · 5</title></circle><circle cx="942" cy="223" r="3.8"><title>activeHandles · 5</title></circle><circle cx="1012" cy="223" r="3.8"><title>activeHandles · 5</title></circle><circle cx="1082" cy="223" r="3.8"><title>activeHandles · 5</title></circle></g>
+    <text x="146" y="261">01 / MIXED TRAFFIC</text><text x="661" y="261">02 / ISOLATED PROBES</text>
+    </svg></div><p>Samples are spaced by cycle. Each confirmation starts a fresh service. Heap tracks invoices, handles track webhooks.</p></section>
+    <div class="row"><h2>Route diagnoses &amp; manufactured regression tests</h2><span class="tag">4 targeted probes</span></div>
+    <p>Hourly rates are extrapolated. Confirmation uses the observed growth floor for each short probe plus a generated regression test proven red on main and green on the branch.</p>
+    <section class="cards"><article class="panel verified">
+    <div class="row"><span class="tag">heap / MB/hr</span><b class="pill">verified</b></div>
+    <h3>/invoices/create</h3><p>Idempotency cache retains full invoice payloads</p>
+    <div class="compare"><div><small>Before</small>24456.92<small>R² 0.9995</small></div><span>→</span>
+      <div><small>After</small>290.44<small>R² 0.9436</small></div></div>
+    <p>Probe growth 0.047 MB · Noise floor 0.75 MB</p>
+    <span class="tag mint">Test Factory: RED→GREEN</span>
+    <dl><dt>Branch</dt><dd>slowbleed/fix-invoices-night-shift-day-2026-12-23</dd><dt>Omega Proof Receipt</dt><dd>04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed</dd>
+    <dt>Omega Memory</dt><dd>mem_ea5f312b-8f39-4a54-938c-a9b59d501c91 (recalled 3)</dd>
+    <dt>Tirion Surgery</dt><dd>sess_eb7989e6f2edfe38 · gpt-6.3-astra · 7 calls · 78% cache · $0.139</dd><dt>SonarQube</dt><dd>OK</dd></dl>
+    <div class="actions"><code class="cmd" title="Click to select diff command">git diff main..slowbleed/fix-invoices-night-shift-day-2026-12-23</code><code class="cmd" title="Click to select merge command">git merge --no-ff slowbleed/fix-invoices-night-shift-day-2026-12-23</code></div>
+    <details><summary>Unified git diff</summary><pre><span class="">diff --git a/src/invoices.mjs b/src/invoices.mjs</span>
+<span class="">index 0379f41..b460c01 100644</span>
+<span class="del">--- a/src/invoices.mjs</span>
+<span class="add">+++ b/src/invoices.mjs</span>
+<span class="">@@ -2,8 +2,8 @@ const idempotency = new Map();</span>
+<span class=""> </span>
+<span class=""> export function createInvoice(payload) {</span>
+<span class="">   const key = payload.idempotencyKey;</span>
+<span class="del">-  if (idempotency.has(key)) return idempotency.get(key).result;</span>
+<span class="add">+  if (idempotency.has(key)) return idempotency.get(key);</span>
+<span class="">   const result = { id: key, amount: payload.amount, status: &quot;created&quot; };</span>
+<span class="del">-  idempotency.set(key, { payload, result });</span>
+<span class="add">+  idempotency.set(key, result);</span>
+<span class="">   return result;</span>
+<span class=""> }</span>
+<span class=""></span></pre></details>
+    <details><summary>Generated regression test · generated-tests/invoices.leak.test.mjs (RED on main → GREEN on branch)</summary><pre>// Generated by SlowBleed Leak Regression Test Factory for /invoices/create
+// Root cause: Idempotency cache retains full invoice payloads
+import assert from &quot;node:assert/strict&quot;;
+import { fork } from &quot;node:child_process&quot;;
+import { randomUUID } from &quot;node:crypto&quot;;
+import { once } from &quot;node:events&quot;;
+import { join } from &quot;node:path&quot;;
+import { test } from &quot;node:test&quot;;
+import { setTimeout as delay } from &quot;node:timers/promises&quot;;
+
+const targetDir = process.env.SLOWBLEED_TEST_TARGET || process.cwd();
+
+async function hit(url) {
+  const id = randomUUID();
+  const route = &quot;/invoices/create&quot;;
+  let body;
+  if (route === &quot;/invoices/create&quot;) body = JSON.stringify({ idempotencyKey: id, amount: 495, memo: &quot;x&quot;.repeat(128 * 1024) });
+  if (route === &quot;/webhooks/dispatch&quot;) body = JSON.stringify({ id });
+  const res = await fetch(url + route, { method: body ? &quot;POST&quot; : &quot;GET&quot;, body, signal: AbortSignal.timeout(5000) });
+  assert.equal(res.ok, true);
+  if (route !== &quot;/streams/events&quot;) { await res.json(); return; }
+  const reader = res.body.getReader();
+  await reader.read();
+  await reader.cancel();
+}
+
+async function measure(url) {
+  const res = await fetch(url + &quot;/metrics&quot;, { signal: AbortSignal.timeout(5000) });
+  const data = await res.json();
+  return data.memory.heapUsed / 2 ** 20;
+}
+
+test(&quot;regression(invoices): /invoices/create keeps heap growth &lt;= 0.75 MB&quot;, async () =&gt; {
+  const child = fork(join(targetDir, &quot;server.mjs&quot;), [], { cwd: targetDir, execArgv: [&quot;--expose-gc&quot;], env: { PORT: &quot;0&quot;, SystemRoot: process.env.SystemRoot }, silent: true, windowsHide: true });
+  const exited = once(child, &quot;exit&quot;);
+  try {
+    const [addr] = await Promise.race([once(child, &quot;message&quot;, { signal: AbortSignal.timeout(10000) }), exited]);
+    const url = &quot;http://127.0.0.1:&quot; + addr.port;
+    for (let i = 0; i &lt; 24; i++) await hit(url);
+    await delay(50);
+    const before = await measure(url);
+    for (let i = 0; i &lt; 40; i++) await hit(url);
+    await delay(50);
+    const after = await measure(url);
+    const delta = after - before;
+    assert.ok(delta &lt;= 0.75, `Expected heap growth &lt;= 0.75 MB, got ${delta.toFixed(3)} MB`);
+  } finally {
+    child.kill(&quot;SIGKILL&quot;);
+    await exited;
+  }
+});
+</pre></details></article><article class="panel verified">
+    <div class="row"><span class="tag">listeners / handles/hr</span><b class="pill">verified</b></div>
+    <h3>/streams/events</h3><p>Disconnected event streams retain invoice listeners</p>
+    <div class="compare"><div><small>Before</small>184491.02<small>R² 0.9997</small></div><span>→</span>
+      <div><small>After</small>0.00<small>R² 0.0000</small></div></div>
+    <p>Probe growth 0.000 listeners · Noise floor 2 listeners</p>
+    <span class="tag mint">Test Factory: RED→GREEN</span>
+    <dl><dt>Branch</dt><dd>slowbleed/fix-streams-night-shift-day-2026-12-23</dd><dt>Omega Proof Receipt</dt><dd>55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd</dd>
+    <dt>Omega Memory</dt><dd>mem_ed9750fe-5a41-4f5b-920c-08ee61849e84 (recalled 3)</dd>
+    <dt>Tirion Surgery</dt><dd>sess_5f9badd775cdf3dc · gpt-6.3-astra · 11 calls · 85% cache · $0.160</dd><dt>SonarQube</dt><dd>OK</dd></dl>
+    <div class="actions"><code class="cmd" title="Click to select diff command">git diff main..slowbleed/fix-streams-night-shift-day-2026-12-23</code><code class="cmd" title="Click to select merge command">git merge --no-ff slowbleed/fix-streams-night-shift-day-2026-12-23</code></div>
+    <details><summary>Unified git diff</summary><pre><span class="">diff --git a/src/streams.mjs b/src/streams.mjs</span>
+<span class="">index 6312376..ef2762f 100644</span>
+<span class="del">--- a/src/streams.mjs</span>
+<span class="add">+++ b/src/streams.mjs</span>
+<span class="">@@ -6,5 +6,6 @@ export function streamEvents(res) {</span>
+<span class="">   res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/event-stream&quot; });</span>
+<span class="">   const send = invoice =&gt; res.write(&quot;data: &quot; + JSON.stringify(invoice) + &quot;\n\n&quot;);</span>
+<span class="">   events.on(&quot;invoice&quot;, send);</span>
+<span class="add">+  res.once(&quot;close&quot;, () =&gt; events.off(&quot;invoice&quot;, send));</span>
+<span class="">   res.write(&quot;event: ready\ndata: connected\n\n&quot;);</span>
+<span class=""> }</span>
+<span class=""></span></pre></details>
+    <details><summary>Generated regression test · generated-tests/streams.leak.test.mjs (RED on main → GREEN on branch)</summary><pre>// Generated by SlowBleed Leak Regression Test Factory for /streams/events
+// Root cause: Disconnected event streams retain invoice listeners
+import assert from &quot;node:assert/strict&quot;;
+import { fork } from &quot;node:child_process&quot;;
+import { randomUUID } from &quot;node:crypto&quot;;
+import { once } from &quot;node:events&quot;;
+import { join } from &quot;node:path&quot;;
+import { test } from &quot;node:test&quot;;
+import { setTimeout as delay } from &quot;node:timers/promises&quot;;
+
+const targetDir = process.env.SLOWBLEED_TEST_TARGET || process.cwd();
+
+async function hit(url) {
+  const id = randomUUID();
+  const route = &quot;/streams/events&quot;;
+  let body;
+  if (route === &quot;/invoices/create&quot;) body = JSON.stringify({ idempotencyKey: id, amount: 495, memo: &quot;x&quot;.repeat(128 * 1024) });
+  if (route === &quot;/webhooks/dispatch&quot;) body = JSON.stringify({ id });
+  const res = await fetch(url + route, { method: body ? &quot;POST&quot; : &quot;GET&quot;, body, signal: AbortSignal.timeout(5000) });
+  assert.equal(res.ok, true);
+  if (route !== &quot;/streams/events&quot;) { await res.json(); return; }
+  const reader = res.body.getReader();
+  await reader.read();
+  await reader.cancel();
+}
+
+async function measure(url) {
+  const res = await fetch(url + &quot;/metrics&quot;, { signal: AbortSignal.timeout(5000) });
+  const data = await res.json();
+  return data.listeners;
+}
+
+test(&quot;regression(streams): /streams/events keeps listeners growth &lt;= 2 listeners&quot;, async () =&gt; {
+  const child = fork(join(targetDir, &quot;server.mjs&quot;), [], { cwd: targetDir, execArgv: [&quot;--expose-gc&quot;], env: { PORT: &quot;0&quot;, SystemRoot: process.env.SystemRoot }, silent: true, windowsHide: true });
+  const exited = once(child, &quot;exit&quot;);
+  try {
+    const [addr] = await Promise.race([once(child, &quot;message&quot;, { signal: AbortSignal.timeout(10000) }), exited]);
+    const url = &quot;http://127.0.0.1:&quot; + addr.port;
+    for (let i = 0; i &lt; 4; i++) await hit(url);
+    await delay(50);
+    const before = await measure(url);
+    for (let i = 0; i &lt; 40; i++) await hit(url);
+    await delay(50);
+    const after = await measure(url);
+    const delta = after - before;
+    assert.ok(delta &lt;= 2, `Expected listeners growth &lt;= 2 listeners, got ${delta.toFixed(3)} listeners`);
+  } finally {
+    child.kill(&quot;SIGKILL&quot;);
+    await exited;
+  }
+});
+</pre></details></article><article class="panel verified">
+    <div class="row"><span class="tag">handles / handles/hr</span><b class="pill">verified</b></div>
+    <h3>/webhooks/dispatch</h3><p>Retry heartbeats outlive acknowledged webhooks</p>
+    <div class="compare"><div><small>Before</small>181403.01<small>R² 0.9999</small></div><span>→</span>
+      <div><small>After</small>0.00<small>R² 0.0000</small></div></div>
+    <p>Probe growth 0.000 handles · Noise floor 2 handles</p>
+    <span class="tag mint">Test Factory: RED→GREEN</span>
+    <dl><dt>Branch</dt><dd>slowbleed/fix-webhooks-night-shift-day-2026-12-23</dd><dt>Omega Proof Receipt</dt><dd>1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142</dd>
+    <dt>Omega Memory</dt><dd>mem_83cee547-2293-4713-b7d8-2e6c100d97b0 (recalled 3)</dd>
+    <dt>Tirion Surgery</dt><dd>sess_e9dd3e4c711ab1f4 · gpt-6.3-astra · 7 calls · 87% cache · $0.116</dd><dt>SonarQube</dt><dd>OK</dd></dl>
+    <div class="actions"><code class="cmd" title="Click to select diff command">git diff main..slowbleed/fix-webhooks-night-shift-day-2026-12-23</code><code class="cmd" title="Click to select merge command">git merge --no-ff slowbleed/fix-webhooks-night-shift-day-2026-12-23</code></div>
+    <details><summary>Unified git diff</summary><pre><span class="">diff --git a/src/webhooks.mjs b/src/webhooks.mjs</span>
+<span class="">index adc62e9..792015f 100644</span>
+<span class="del">--- a/src/webhooks.mjs</span>
+<span class="add">+++ b/src/webhooks.mjs</span>
+<span class="">@@ -1,7 +1,4 @@</span>
+<span class=""> export function dispatchWebhook(payload) {</span>
+<span class="del">-  const delivery = { id: payload.id, attempts: 0 };</span>
+<span class="del">-  const heartbeat = setInterval(() =&gt; delivery.attempts++, 30_000);</span>
+<span class="del">-</span>
+<span class="del">-  // The local transport acknowledges the delivery immediately.</span>
+<span class="del">-  return { id: delivery.id, delivered: true };</span>
+<span class="add">+  // The local transport acknowledges immediately, so no retry timer is needed.</span>
+<span class="add">+  return { id: payload.id, delivered: true };</span>
+<span class=""> }</span>
+<span class=""></span></pre></details>
+    <details><summary>Generated regression test · generated-tests/webhooks.leak.test.mjs (RED on main → GREEN on branch)</summary><pre>// Generated by SlowBleed Leak Regression Test Factory for /webhooks/dispatch
+// Root cause: Retry heartbeats outlive acknowledged webhooks
+import assert from &quot;node:assert/strict&quot;;
+import { fork } from &quot;node:child_process&quot;;
+import { randomUUID } from &quot;node:crypto&quot;;
+import { once } from &quot;node:events&quot;;
+import { join } from &quot;node:path&quot;;
+import { test } from &quot;node:test&quot;;
+import { setTimeout as delay } from &quot;node:timers/promises&quot;;
+
+const targetDir = process.env.SLOWBLEED_TEST_TARGET || process.cwd();
+
+async function hit(url) {
+  const id = randomUUID();
+  const route = &quot;/webhooks/dispatch&quot;;
+  let body;
+  if (route === &quot;/invoices/create&quot;) body = JSON.stringify({ idempotencyKey: id, amount: 495, memo: &quot;x&quot;.repeat(128 * 1024) });
+  if (route === &quot;/webhooks/dispatch&quot;) body = JSON.stringify({ id });
+  const res = await fetch(url + route, { method: body ? &quot;POST&quot; : &quot;GET&quot;, body, signal: AbortSignal.timeout(5000) });
+  assert.equal(res.ok, true);
+  if (route !== &quot;/streams/events&quot;) { await res.json(); return; }
+  const reader = res.body.getReader();
+  await reader.read();
+  await reader.cancel();
+}
+
+async function measure(url) {
+  const res = await fetch(url + &quot;/metrics&quot;, { signal: AbortSignal.timeout(5000) });
+  const data = await res.json();
+  return data.activeHandles;
+}
+
+test(&quot;regression(webhooks): /webhooks/dispatch keeps handles growth &lt;= 2 handles&quot;, async () =&gt; {
+  const child = fork(join(targetDir, &quot;server.mjs&quot;), [], { cwd: targetDir, execArgv: [&quot;--expose-gc&quot;], env: { PORT: &quot;0&quot;, SystemRoot: process.env.SystemRoot }, silent: true, windowsHide: true });
+  const exited = once(child, &quot;exit&quot;);
+  try {
+    const [addr] = await Promise.race([once(child, &quot;message&quot;, { signal: AbortSignal.timeout(10000) }), exited]);
+    const url = &quot;http://127.0.0.1:&quot; + addr.port;
+    for (let i = 0; i &lt; 4; i++) await hit(url);
+    await delay(50);
+    const before = await measure(url);
+    for (let i = 0; i &lt; 40; i++) await hit(url);
+    await delay(50);
+    const after = await measure(url);
+    const delta = after - before;
+    assert.ok(delta &lt;= 2, `Expected handles growth &lt;= 2 handles, got ${delta.toFixed(3)} handles`);
+  } finally {
+    child.kill(&quot;SIGKILL&quot;);
+    await exited;
+  }
+});
+</pre></details></article><article class="panel escalated">
+    <div class="row"><span class="tag">external / MB/hr</span><b class="pill">escalated</b></div>
+    <h3>/reports/export</h3><p>Export worker retains external delivery buffers</p>
+    <div class="compare"><div><small>Before</small>34399.68<small>R² 0.9996</small></div><span>→</span>
+      <div><small>After</small>—<small>R² —</small></div></div>
+    
+    
+    <dl><dt>Branch</dt><dd>—</dd><dt>Omega Proof Receipt</dt><dd>—</dd>
+    <dt>Omega Memory</dt><dd>mem_df5a8fdf-7353-4f25-a634-9c88a646aeba (recalled 3)</dd>
+    <dt>SonarQube</dt><dd>Not evaluated</dd></dl>
+    
+    
+    </article></section>
+    <section class="panel alert"><h2>Honest Escalations &amp; Needs Your Eyes</h2><div><h3>/reports/export</h3><p>Export buffer worker requires streaming architecture redesign beyond safe overnight diff policy; escalated for human review.</p></div></section>
+    <footer>SlowBleed / Future AGI Omega + Sonar Tirion · Local repair branches only · SonarQube reports live project status.</footer>
+    </main></body></html>

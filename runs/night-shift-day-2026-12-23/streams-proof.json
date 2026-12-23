@@ -1,0 +1,65 @@
+{
+  "protocol": "omega-evidence-proof/v0",
+  "status": "passed",
+  "generatedAt": "2026-12-23T09:02:12.011Z",
+  "surface": "slowbleed-gatekeeper",
+  "subject": {
+    "kind": "patch",
+    "id": "slowbleed/fix-streams-night-shift-day-2026-12-23",
+    "ref": "c4008eaede78bc2180f9ded15028bf2fd4a5c832"
+  },
+  "checks": [
+    {
+      "id": "unit-tests",
+      "status": "passed",
+      "assertions": [
+        "node --test --test-reporter=tap server.test.mjs passed"
+      ]
+    },
+    {
+      "id": "confirmation",
+      "status": "passed",
+      "assertions": [
+        "listeners classified healthy on 7 samples"
+      ]
+    },
+    {
+      "id": "regression-test-factory",
+      "status": "passed",
+      "assertions": [
+        "generated-tests/streams.leak.test.mjs failed on main and passed on slowbleed/fix-streams-night-shift-day-2026-12-23"
+      ]
+    },
+    {
+      "id": "sonar-project",
+      "status": "passed",
+      "assertions": [
+        "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+      ]
+    }
+  ],
+  "evidenceRefs": {
+    "before": [
+      "streams-reproducer.json"
+    ],
+    "tests": [
+      "streams-tests.json"
+    ],
+    "after": [
+      "streams-confirmation.json"
+    ]
+  },
+  "metrics": {
+    "signal": "listeners",
+    "before": 184491.01526729017,
+    "after": 0
+  },
+  "metadata": {
+    "scope": "local branch",
+    "sonar": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd"
+  }
+}

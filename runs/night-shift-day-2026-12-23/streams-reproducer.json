@@ -1,0 +1,112 @@
+{
+  "check": {
+    "route": "/streams/events",
+    "signal": "listeners",
+    "warmup": 4,
+    "bursts": 6,
+    "requests": 5,
+    "minGrowth": 2
+  },
+  "samples": [
+    {
+      "cycle": 0,
+      "timestamp": 1798016106990,
+      "requests": 4,
+      "pid": 26724,
+      "heapUsedMB": 7.469947814941406,
+      "externalMB": 4.021330833435059,
+      "listeners": 4,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 1,
+      "timestamp": 1798016107086,
+      "requests": 9,
+      "pid": 26724,
+      "heapUsedMB": 7.677207946777344,
+      "externalMB": 4.021334648132324,
+      "listeners": 9,
+      "activeHandles": 4
+    },
+    {
+      "cycle": 2,
+      "timestamp": 1798016107181,
+      "requests": 14,
+      "pid": 26724,
+      "heapUsedMB": 7.732444763183594,
+      "externalMB": 4.021334648132324,
+      "listeners": 14,
+      "activeHandles": 6
+    },
+    {
+      "cycle": 3,
+      "timestamp": 1798016107282,
+      "requests": 19,
+      "pid": 26724,
+      "heapUsedMB": 7.756278991699219,
+      "externalMB": 4.021334648132324,
+      "listeners": 19,
+      "activeHandles": 6
+    },
+    {
+      "cycle": 4,
+      "timestamp": 1798016107387,
+      "requests": 24,
+      "pid": 26724,
+      "heapUsedMB": 7.783256530761719,
+      "externalMB": 4.021334648132324,
+      "listeners": 24,
+      "activeHandles": 6
+    },
+    {
+      "cycle": 5,
+      "timestamp": 1798016107477,
+      "requests": 29,
+      "pid": 26724,
+      "heapUsedMB": 7.8159332275390625,
+      "externalMB": 4.021334648132324,
+      "listeners": 29,
+      "activeHandles": 6
+    },
+    {
+      "cycle": 6,
+      "timestamp": 1798016107571,
+      "requests": 34,
+      "pid": 26724,
+      "heapUsedMB": 7.8499908447265625,
+      "externalMB": 4.021334648132324,
+      "listeners": 34,
+      "activeHandles": 6
+    }
+  ],
+  "limits": {
+    "minRSquared": 0.8,
+    "mbPerHour": 12392.426850258174,
+    "handlesPerHour": 12392.426850258174
+  },
+  "before": {
+    "heap": {
+      "slope": 1932.890663263224,
+      "intercept": 7.569658250593414,
+      "rSquared": 0.8031322370046167
+    },
+    "handles": {
+      "slope": 9241.43935868374,
+      "intercept": 4.821845156779779,
+      "rSquared": 0.47273516719420666
+    },
+    "mbPerHour": 1932.890663263224,
+    "handlesPerHour": 9241.43935868374,
+    "listeners": {
+      "slope": 184491.01526729017,
+      "intercept": 4.0357287616531305,
+      "rSquared": 0.9996923862995426
+    },
+    "external": {
+      "slope": 0.015049651590624203,
+      "intercept": 4.02133288248161,
+      "rSquared": 0.37333053107751735
+    }
+  },
+  "classification": "confirmed_leak"
+}

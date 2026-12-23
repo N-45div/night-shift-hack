@@ -4,8 +4,12 @@ dist/
 .worktrees/
 .omega-tmp/
 *.log
-!runs/*.jsonl
-!runs/*.json
-!runs/*.log
+!runs/**/*.jsonl
+!runs/**/*.json
+!runs/**/*.log
+!runs/**/*.mjs
+!runs/**/*.txt
+!runs/**/*.html
+!runs/**/*.md
 !reports/*.html
 !reports/*.md

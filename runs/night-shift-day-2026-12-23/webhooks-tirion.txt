@@ -1,0 +1,5 @@
+Fixed `/webhooks/dispatch` by removing the unnecessary retry heartbeat for immediately acknowledged deliveries. The response remains unchanged.
+
+- Only `src/webhooks.mjs` changed: 2 additions, 5 deletions.
+- No commit made.
+- Verification was inconclusive: Node produced no test output, so I couldn't confirm the tests passed.

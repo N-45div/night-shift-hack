@@ -1,0 +1,557 @@
+[
+  {
+    "v": 2,
+    "seq": 0,
+    "prevHash": "genesis",
+    "hash": "2d630116e8fe5124aa891c6834ddbb941e6c826b27b7003553f57cb0d04adda3",
+    "decision": {
+      "protocol": "omega-promotion-decision/v0",
+      "id": "promo_2c479049-be12-4952-a98e-81b91c4c6f9e",
+      "decision": "promote",
+      "subject": {
+        "kind": "patch",
+        "id": "slowbleed/fix-invoices-night-shift-day-2026-12-23",
+        "ref": "00ff6b84696a765a30b8115a1260fbd8d1e2f480"
+      },
+      "decidedAt": "2026-12-23T09:01:56.257Z",
+      "decidedBy": "gatekeeper",
+      "reason": "omega-promotion-policy/v0 subject=patch:slowbleed/fix-invoices-night-shift-day-2026-12-23 decision=promote codes=[]",
+      "groundTruthReceipts": [
+        {
+          "protocol": "omega-ground-truth-receipt/v0",
+          "id": "gtr_292b06df-7da3-4c53-94ed-6171d29f325f",
+          "status": "passed",
+          "generatedAt": "2026-12-23T09:01:56.253Z",
+          "subject": {
+            "kind": "patch",
+            "id": "slowbleed/fix-invoices-night-shift-day-2026-12-23",
+            "ref": "00ff6b84696a765a30b8115a1260fbd8d1e2f480"
+          },
+          "verifier": {
+            "id": "gatekeeper",
+            "kind": "execution",
+            "trustTier": "strong",
+            "independent": true
+          },
+          "checks": [
+            {
+              "id": "unit-tests",
+              "status": "passed",
+              "assertions": [
+                "node --test --test-reporter=tap server.test.mjs passed"
+              ]
+            },
+            {
+              "id": "confirmation",
+              "status": "passed",
+              "assertions": [
+                "heap classified healthy on 7 samples"
+              ]
+            },
+            {
+              "id": "regression-test-factory",
+              "status": "passed",
+              "assertions": [
+                "generated-tests/invoices.leak.test.mjs failed on main and passed on slowbleed/fix-invoices-night-shift-day-2026-12-23"
+              ]
+            },
+            {
+              "id": "sonar-project",
+              "status": "passed",
+              "assertions": [
+                "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "before": [
+              "invoices-reproducer.json"
+            ],
+            "tests": [
+              "invoices-tests.json"
+            ],
+            "after": [
+              "invoices-confirmation.json"
+            ]
+          }
+        }
+      ],
+      "proofReceiptRefs": [
+        "04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed"
+      ],
+      "rollbackRef": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "metadata": {
+        "promotionPolicy": {
+          "protocol": "omega-promotion-policy/v0",
+          "decision": "promote",
+          "requiredTrustTier": "weak",
+          "evaluatedAt": "2026-12-23T09:01:56.254Z",
+          "reasonCodes": [],
+          "rules": [
+            {
+              "ruleId": "receipts-present",
+              "code": "no_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "receipt-integrity",
+              "code": "malformed_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-failed-receipt",
+              "code": "failed_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-insufficient-oracle",
+              "code": "oracle_insufficient",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "receipt-freshness",
+              "code": "stale_receipt",
+              "status": "not_applicable",
+              "message": "No freshness budget configured."
+            },
+            {
+              "ruleId": "subject-contract-kind-match",
+              "code": "subject_kind_mismatch",
+              "status": "not_applicable",
+              "message": "No governing contract supplied."
+            },
+            {
+              "ruleId": "receipt-subject-match",
+              "code": "receipt_subject_mismatch",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "trust-tier-floor",
+              "code": "weak_only_verification",
+              "status": "not_applicable",
+              "message": "No trust-tier floor above weak."
+            },
+            {
+              "ruleId": "risk-tier-floor",
+              "code": "risk_tier_floor_unmet",
+              "status": "not_applicable",
+              "message": "No risk-tier floor configured for subject kind 'patch'."
+            },
+            {
+              "ruleId": "quorum-demanded",
+              "code": "quorum_not_satisfied",
+              "status": "not_applicable",
+              "message": "The governing contract does not demand a quorum."
+            },
+            {
+              "ruleId": "producer-declared",
+              "code": "missing_producer_identity",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "verifier-identity-present",
+              "code": "missing_verifier_identity",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "verifier-independent-of-producer",
+              "code": "self_authored_grader",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-benchmark-gold",
+              "code": "benchmark_gold_used",
+              "status": "not_applicable",
+              "message": "No benchmark-gold usage declared."
+            },
+            {
+              "ruleId": "no-private-data",
+              "code": "private_data_used",
+              "status": "not_applicable",
+              "message": "No private-data usage declared."
+            }
+          ]
+        }
+      }
+    },
+    "recordedAt": "2026-12-23T09:01:56.258Z"
+  },
+  {
+    "v": 2,
+    "seq": 1,
+    "prevHash": "2d630116e8fe5124aa891c6834ddbb941e6c826b27b7003553f57cb0d04adda3",
+    "hash": "be987ef47bd4755700411b44b0b8cd1d455a40e0e042aff1336132e45532fe4e",
+    "decision": {
+      "protocol": "omega-promotion-decision/v0",
+      "id": "promo_adbb9221-1964-4a26-85e7-1b263e8e6272",
+      "decision": "promote",
+      "subject": {
+        "kind": "patch",
+        "id": "slowbleed/fix-streams-night-shift-day-2026-12-23",
+        "ref": "c4008eaede78bc2180f9ded15028bf2fd4a5c832"
+      },
+      "decidedAt": "2026-12-23T09:02:12.047Z",
+      "decidedBy": "gatekeeper",
+      "reason": "omega-promotion-policy/v0 subject=patch:slowbleed/fix-streams-night-shift-day-2026-12-23 decision=promote codes=[]",
+      "groundTruthReceipts": [
+        {
+          "protocol": "omega-ground-truth-receipt/v0",
+          "id": "gtr_007329b4-6222-4a27-a523-13a6357667ea",
+          "status": "passed",
+          "generatedAt": "2026-12-23T09:02:12.046Z",
+          "subject": {
+            "kind": "patch",
+            "id": "slowbleed/fix-streams-night-shift-day-2026-12-23",
+            "ref": "c4008eaede78bc2180f9ded15028bf2fd4a5c832"
+          },
+          "verifier": {
+            "id": "gatekeeper",
+            "kind": "execution",
+            "trustTier": "strong",
+            "independent": true
+          },
+          "checks": [
+            {
+              "id": "unit-tests",
+              "status": "passed",
+              "assertions": [
+                "node --test --test-reporter=tap server.test.mjs passed"
+              ]
+            },
+            {
+              "id": "confirmation",
+              "status": "passed",
+              "assertions": [
+                "listeners classified healthy on 7 samples"
+              ]
+            },
+            {
+              "id": "regression-test-factory",
+              "status": "passed",
+              "assertions": [
+                "generated-tests/streams.leak.test.mjs failed on main and passed on slowbleed/fix-streams-night-shift-day-2026-12-23"
+              ]
+            },
+            {
+              "id": "sonar-project",
+              "status": "passed",
+              "assertions": [
+                "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "before": [
+              "streams-reproducer.json"
+            ],
+            "tests": [
+              "streams-tests.json"
+            ],
+            "after": [
+              "streams-confirmation.json"
+            ]
+          }
+        }
+      ],
+      "proofReceiptRefs": [
+        "55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd"
+      ],
+      "rollbackRef": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "metadata": {
+        "promotionPolicy": {
+          "protocol": "omega-promotion-policy/v0",
+          "decision": "promote",
+          "requiredTrustTier": "weak",
+          "evaluatedAt": "2026-12-23T09:02:12.047Z",
+          "reasonCodes": [],
+          "rules": [
+            {
+              "ruleId": "receipts-present",
+              "code": "no_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "receipt-integrity",
+              "code": "malformed_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-failed-receipt",
+              "code": "failed_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-insufficient-oracle",
+              "code": "oracle_insufficient",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "receipt-freshness",
+              "code": "stale_receipt",
+              "status": "not_applicable",
+              "message": "No freshness budget configured."
+            },
+            {
+              "ruleId": "subject-contract-kind-match",
+              "code": "subject_kind_mismatch",
+              "status": "not_applicable",
+              "message": "No governing contract supplied."
+            },
+            {
+              "ruleId": "receipt-subject-match",
+              "code": "receipt_subject_mismatch",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "trust-tier-floor",
+              "code": "weak_only_verification",
+              "status": "not_applicable",
+              "message": "No trust-tier floor above weak."
+            },
+            {
+              "ruleId": "risk-tier-floor",
+              "code": "risk_tier_floor_unmet",
+              "status": "not_applicable",
+              "message": "No risk-tier floor configured for subject kind 'patch'."
+            },
+            {
+              "ruleId": "quorum-demanded",
+              "code": "quorum_not_satisfied",
+              "status": "not_applicable",
+              "message": "The governing contract does not demand a quorum."
+            },
+            {
+              "ruleId": "producer-declared",
+              "code": "missing_producer_identity",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "verifier-identity-present",
+              "code": "missing_verifier_identity",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "verifier-independent-of-producer",
+              "code": "self_authored_grader",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-benchmark-gold",
+              "code": "benchmark_gold_used",
+              "status": "not_applicable",
+              "message": "No benchmark-gold usage declared."
+            },
+            {
+              "ruleId": "no-private-data",
+              "code": "private_data_used",
+              "status": "not_applicable",
+              "message": "No private-data usage declared."
+            }
+          ]
+        }
+      }
+    },
+    "recordedAt": "2026-12-23T09:02:12.047Z"
+  },
+  {
+    "v": 2,
+    "seq": 2,
+    "prevHash": "be987ef47bd4755700411b44b0b8cd1d455a40e0e042aff1336132e45532fe4e",
+    "hash": "b85ed49c806eb22ad0e664d539535736151a221fa503ca5f22a96e50117074b4",
+    "decision": {
+      "protocol": "omega-promotion-decision/v0",
+      "id": "promo_4fcbdccb-61db-47bf-a719-7d05588439cd",
+      "decision": "promote",
+      "subject": {
+        "kind": "patch",
+        "id": "slowbleed/fix-webhooks-night-shift-day-2026-12-23",
+        "ref": "f079c3a46785f9a595c32ec6c00715c820b6c633"
+      },
+      "decidedAt": "2026-12-23T09:02:27.946Z",
+      "decidedBy": "gatekeeper",
+      "reason": "omega-promotion-policy/v0 subject=patch:slowbleed/fix-webhooks-night-shift-day-2026-12-23 decision=promote codes=[]",
+      "groundTruthReceipts": [
+        {
+          "protocol": "omega-ground-truth-receipt/v0",
+          "id": "gtr_5892b04d-d94e-4181-8a18-948547bf4305",
+          "status": "passed",
+          "generatedAt": "2026-12-23T09:02:27.946Z",
+          "subject": {
+            "kind": "patch",
+            "id": "slowbleed/fix-webhooks-night-shift-day-2026-12-23",
+            "ref": "f079c3a46785f9a595c32ec6c00715c820b6c633"
+          },
+          "verifier": {
+            "id": "gatekeeper",
+            "kind": "execution",
+            "trustTier": "strong",
+            "independent": true
+          },
+          "checks": [
+            {
+              "id": "unit-tests",
+              "status": "passed",
+              "assertions": [
+                "node --test --test-reporter=tap server.test.mjs passed"
+              ]
+            },
+            {
+              "id": "confirmation",
+              "status": "passed",
+              "assertions": [
+                "handles classified healthy on 7 samples"
+              ]
+            },
+            {
+              "id": "regression-test-factory",
+              "status": "passed",
+              "assertions": [
+                "generated-tests/webhooks.leak.test.mjs failed on main and passed on slowbleed/fix-webhooks-night-shift-day-2026-12-23"
+              ]
+            },
+            {
+              "id": "sonar-project",
+              "status": "passed",
+              "assertions": [
+                "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "before": [
+              "webhooks-reproducer.json"
+            ],
+            "tests": [
+              "webhooks-tests.json"
+            ],
+            "after": [
+              "webhooks-confirmation.json"
+            ]
+          }
+        }
+      ],
+      "proofReceiptRefs": [
+        "1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142"
+      ],
+      "rollbackRef": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "metadata": {
+        "promotionPolicy": {
+          "protocol": "omega-promotion-policy/v0",
+          "decision": "promote",
+          "requiredTrustTier": "weak",
+          "evaluatedAt": "2026-12-23T09:02:27.946Z",
+          "reasonCodes": [],
+          "rules": [
+            {
+              "ruleId": "receipts-present",
+              "code": "no_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "receipt-integrity",
+              "code": "malformed_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-failed-receipt",
+              "code": "failed_receipt",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-insufficient-oracle",
+              "code": "oracle_insufficient",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "receipt-freshness",
+              "code": "stale_receipt",
+              "status": "not_applicable",
+              "message": "No freshness budget configured."
+            },
+            {
+              "ruleId": "subject-contract-kind-match",
+              "code": "subject_kind_mismatch",
+              "status": "not_applicable",
+              "message": "No governing contract supplied."
+            },
+            {
+              "ruleId": "receipt-subject-match",
+              "code": "receipt_subject_mismatch",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "trust-tier-floor",
+              "code": "weak_only_verification",
+              "status": "not_applicable",
+              "message": "No trust-tier floor above weak."
+            },
+            {
+              "ruleId": "risk-tier-floor",
+              "code": "risk_tier_floor_unmet",
+              "status": "not_applicable",
+              "message": "No risk-tier floor configured for subject kind 'patch'."
+            },
+            {
+              "ruleId": "quorum-demanded",
+              "code": "quorum_not_satisfied",
+              "status": "not_applicable",
+              "message": "The governing contract does not demand a quorum."
+            },
+            {
+              "ruleId": "producer-declared",
+              "code": "missing_producer_identity",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "verifier-identity-present",
+              "code": "missing_verifier_identity",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "verifier-independent-of-producer",
+              "code": "self_authored_grader",
+              "status": "pass",
+              "message": "ok"
+            },
+            {
+              "ruleId": "no-benchmark-gold",
+              "code": "benchmark_gold_used",
+              "status": "not_applicable",
+              "message": "No benchmark-gold usage declared."
+            },
+            {
+              "ruleId": "no-private-data",
+              "code": "private_data_used",
+              "status": "not_applicable",
+              "message": "No private-data usage declared."
+            }
+          ]
+        }
+      }
+    },
+    "recordedAt": "2026-12-23T09:02:27.946Z"
+  }
+]

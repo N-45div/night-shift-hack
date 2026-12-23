@@ -1,48 +1,68 @@
-# SlowBleed · live-tirion-v2
+# SlowBleed · night-shift-day-2026-12-23
 
 Good morning. Here is what happened while you slept.
 
-**3 verified · 1 escalated** · 0h 3m 54s · Uninterrupted · tirion
+**3 verified · 1 escalated** · 6h 28m 39s · Recovered × 3 · tirion
 
-SonarQube Quality Gate **UNCONFIGURED_LOCAL** — N-45div_night-shift-hack · qualitygates/project_status HTTP 404 Project doesn't exist
+Process interrupted at step watchman; resumed from checkpoint without repeating finished steps
 
-Cloud status covers the project. Branches were checked locally with unit tests and isolated probes.
+Process interrupted at step watchman; resumed from checkpoint without repeating finished steps
+
+Process interrupted at step watchman; resumed from checkpoint without repeating finished steps
+
+SonarQube Quality Gate **OK** — N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues
+
+Omega Durable Runtime: **4 supersteps** · **4 memory episodes** (12 recalled) · **3 ledger proofs** (SHA-256 verified)
+
+Cloud status covers the project. Branches were checked locally with unit tests, isolated probes, and generated leak regression tests.
 
 ### /invoices/create · verified
 
 Idempotency cache retains full invoice payloads
 
-23748.09 → 308.53 MB/hr · R² 0.9993 → 0.9426
+24456.92 → 290.44 MB/hr · R² 0.9995 → 0.9436
 
-Branch `slowbleed/fix-invoices-live-tirion-v2`
+Branch `slowbleed/fix-invoices-night-shift-day-2026-12-23`
 
-Omega Proof Receipt `f59d06aa079afae1f57206ee3238274efd4912a48b9a7a31200716328d7c23e6` · SonarQube UNCONFIGURED_LOCAL
+Generated regression test: `generated-tests/invoices.leak.test.mjs` (RED on main → GREEN on branch)
+
+Tirion session `sess_eb7989e6f2edfe38` (gpt-6.3-astra) · 7 tool calls · $0.139
+
+Omega Proof Receipt `04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed` · SonarQube OK
 
 ### /streams/events · verified
 
 Disconnected event streams retain invoice listeners
 
-185977.20 → 0.00 handles/hr · R² 0.9996 → 0.0000
+184491.02 → 0.00 handles/hr · R² 0.9997 → 0.0000
 
-Branch `slowbleed/fix-streams-live-tirion-v2`
+Branch `slowbleed/fix-streams-night-shift-day-2026-12-23`
 
-Omega Proof Receipt `d3a474bdf3e8bef7515b6c01ed8e3cf2a1290a24f9452ae7b1055f62c05dac36` · SonarQube UNCONFIGURED_LOCAL
+Generated regression test: `generated-tests/streams.leak.test.mjs` (RED on main → GREEN on branch)
+
+Tirion session `sess_5f9badd775cdf3dc` (gpt-6.3-astra) · 11 tool calls · $0.160
+
+Omega Proof Receipt `55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd` · SonarQube OK
 
 ### /webhooks/dispatch · verified
 
 Retry heartbeats outlive acknowledged webhooks
 
-197906.90 → 0.00 handles/hr · R² 0.9997 → 0.0000
+181403.01 → 0.00 handles/hr · R² 0.9999 → 0.0000
 
-Branch `slowbleed/fix-webhooks-live-tirion-v2`
+Branch `slowbleed/fix-webhooks-night-shift-day-2026-12-23`
 
-Omega Proof Receipt `fd088df7807bc33e5bfa3a2263a35056fab7134091ffa64e17f090d2d85df8d7` · SonarQube UNCONFIGURED_LOCAL
+Generated regression test: `generated-tests/webhooks.leak.test.mjs` (RED on main → GREEN on branch)
+
+Tirion session `sess_e9dd3e4c711ab1f4` (gpt-6.3-astra) · 7 tool calls · $0.116
+
+Omega Proof Receipt `1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142` · SonarQube OK
 
 ### /reports/export · escalated
 
 Export worker retains external delivery buffers
 
-36395.91 → — MB/hr · R² 0.9998 → —
+34399.68 → — MB/hr · R² 0.9996 → —
 
 ## Honest Escalations & Needs Your Eyes
 

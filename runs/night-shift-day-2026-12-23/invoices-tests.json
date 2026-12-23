@@ -1,0 +1,4 @@
+{
+  "commit": "00ff6b84696a765a30b8115a1260fbd8d1e2f480",
+  "tap": "TAP version 13\n# Subtest: health and resource counters\nok 1 - health and resource counters\n  ---\n  duration_ms: 285.8347\n  type: 'test'\n  ...\n# Subtest: retry returns original invoice while new keys create distinct invoices\nok 2 - retry returns original invoice while new keys create distinct invoices\n  ---\n  duration_ms: 22.798\n  type: 'test'\n  ...\n# Subtest: webhook acknowledgement and export\nok 3 - webhook acknowledgement and export\n  ---\n  duration_ms: 7.5311\n  type: 'test'\n  ...\n# Subtest: SSE handshake and registration\nok 4 - SSE handshake and registration\n  ---\n  duration_ms: 18.99\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2616.3559\n"
+}

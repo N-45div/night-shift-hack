@@ -1,0 +1,735 @@
+{
+  "config": {
+    "shiftId": "night-shift-day-2026-12-23",
+    "runDir": "C:\\Users\\ndivij\\slowbleed\\runs\\night-shift-day-2026-12-23",
+    "target": "C:\\Users\\ndivij\\slowbleed\\.omega-tmp\\targets\\night-shift-day-2026-12-23",
+    "durationMinutes": 374,
+    "cycleSeconds": 120,
+    "requestsPerRoute": 2,
+    "workerMode": "tirion",
+    "thresholds": {
+      "mbPerHour": 1,
+      "handlesPerHour": 2,
+      "minRSquared": 0.8
+    },
+    "routes": [
+      "/invoices/create",
+      "/streams/events",
+      "/webhooks/dispatch",
+      "/reports/export"
+    ],
+    "maxChangedLines": 40
+  },
+  "pid": 21804,
+  "startedAt": 1797993229391,
+  "completedSteps": [
+    "watchman",
+    "coroner",
+    "surgeon",
+    "gatekeeper",
+    "reporter"
+  ],
+  "completedCycles": 187,
+  "stepExecutionCounts": {
+    "watchman": 4,
+    "coroner": 1,
+    "surgeon": 1,
+    "gatekeeper": 1,
+    "reporter": 1
+  },
+  "recoveries": [
+    1797995055874,
+    1798007811758,
+    1798016103174
+  ],
+  "findings": [
+    {
+      "id": "invoices",
+      "check": {
+        "route": "/invoices/create",
+        "signal": "heap",
+        "warmup": 24,
+        "bursts": 6,
+        "requests": 5,
+        "minGrowth": 0.75
+      },
+      "description": "Idempotency cache retains full invoice payloads",
+      "before": {
+        "heap": {
+          "slope": 24456.919993331507,
+          "intercept": 10.617359943476144,
+          "rSquared": 0.9995071929835955
+        },
+        "handles": {
+          "slope": 0,
+          "intercept": 5,
+          "rSquared": 0
+        },
+        "mbPerHour": 24456.919993331507,
+        "handlesPerHour": 0,
+        "listeners": {
+          "slope": 0,
+          "intercept": 0,
+          "rSquared": 0
+        },
+        "external": {
+          "slope": -4701.592413179408,
+          "intercept": 5.176237457717949,
+          "rSquared": 0.3819800867467766
+        }
+      },
+      "classification": "confirmed_leak",
+      "recalledMemoryIds": [
+        "mem_ca14389e-4b16-4475-9c00-3f2eb4e593d5",
+        "mem_d1ddf4dc-818a-4497-86b2-96635f6f4ec9",
+        "mem_140370f6-52c7-4cd9-a543-a7f25edd2929"
+      ],
+      "priorLesson": "Prior shift 2026-12-22-98ffb8f7: /invoices/create Idempotency cache retains full invoice payloads (confirmed_leak)",
+      "memoryId": "mem_ea5f312b-8f39-4a54-938c-a9b59d501c91"
+    },
+    {
+      "id": "streams",
+      "check": {
+        "route": "/streams/events",
+        "signal": "listeners",
+        "warmup": 4,
+        "bursts": 6,
+        "requests": 5,
+        "minGrowth": 2
+      },
+      "description": "Disconnected event streams retain invoice listeners",
+      "before": {
+        "heap": {
+          "slope": 1932.890663263224,
+          "intercept": 7.569658250593414,
+          "rSquared": 0.8031322370046167
+        },
+        "handles": {
+          "slope": 9241.43935868374,
+          "intercept": 4.821845156779779,
+          "rSquared": 0.47273516719420666
+        },
+        "mbPerHour": 1932.890663263224,
+        "handlesPerHour": 9241.43935868374,
+        "listeners": {
+          "slope": 184491.01526729017,
+          "intercept": 4.0357287616531305,
+          "rSquared": 0.9996923862995426
+        },
+        "external": {
+          "slope": 0.015049651590624203,
+          "intercept": 4.02133288248161,
+          "rSquared": 0.37333053107751735
+        }
+      },
+      "classification": "confirmed_leak",
+      "recalledMemoryIds": [
+        "mem_954682fd-3528-408b-a7f2-874086176d94",
+        "mem_2752c65c-7ab8-4664-8432-1d496b0d7ed7",
+        "mem_a1e23586-ab68-4248-9c1a-1fa48547a210"
+      ],
+      "priorLesson": "Prior shift 2026-12-22-98ffb8f7: /streams/events Disconnected event streams retain invoice listeners (confirmed_leak)",
+      "memoryId": "mem_ed9750fe-5a41-4f5b-920c-08ee61849e84"
+    },
+    {
+      "id": "webhooks",
+      "check": {
+        "route": "/webhooks/dispatch",
+        "signal": "handles",
+        "warmup": 4,
+        "bursts": 6,
+        "requests": 5,
+        "minGrowth": 2
+      },
+      "description": "Retry heartbeats outlive acknowledged webhooks",
+      "before": {
+        "heap": {
+          "slope": 1094.7121618774568,
+          "intercept": 7.498009256987521,
+          "rSquared": 0.48416323842694237
+        },
+        "handles": {
+          "slope": 181403.01415866832,
+          "intercept": 9.099038122680817,
+          "rSquared": 0.9998761375650409
+        },
+        "mbPerHour": 1094.7121618774568,
+        "handlesPerHour": 181403.01415866832,
+        "listeners": {
+          "slope": 0,
+          "intercept": 0,
+          "rSquared": 0
+        },
+        "external": {
+          "slope": 0.18047237157025922,
+          "intercept": 4.021527724617065,
+          "rSquared": 0.3701102842098717
+        }
+      },
+      "classification": "confirmed_leak",
+      "recalledMemoryIds": [
+        "mem_4a69b7c9-3110-4661-a7d1-151c590bf8b3",
+        "mem_7d79c1e6-5cb4-465c-b1a9-083e32d3ca4c",
+        "mem_b65be4b8-f661-4b92-bb47-5892cf7ebc29"
+      ],
+      "priorLesson": "Prior shift 2026-12-22-98ffb8f7: /webhooks/dispatch Retry heartbeats outlive acknowledged webhooks (confirmed_leak)",
+      "memoryId": "mem_83cee547-2293-4713-b7d8-2e6c100d97b0"
+    },
+    {
+      "id": "export",
+      "check": {
+        "route": "/reports/export",
+        "signal": "external",
+        "warmup": 4,
+        "bursts": 6,
+        "requests": 5,
+        "minGrowth": 0.75
+      },
+      "description": "Export worker retains external delivery buffers",
+      "before": {
+        "heap": {
+          "slope": 944.7639071875091,
+          "intercept": 7.425686154890983,
+          "rSquared": 0.5145273794853314
+        },
+        "handles": {
+          "slope": 0,
+          "intercept": 5,
+          "rSquared": 0
+        },
+        "mbPerHour": 944.7639071875091,
+        "handlesPerHour": 0,
+        "listeners": {
+          "slope": 0,
+          "intercept": 0,
+          "rSquared": 0
+        },
+        "external": {
+          "slope": 34399.6750909062,
+          "intercept": 4.755416373478839,
+          "rSquared": 0.9995922419853775
+        }
+      },
+      "classification": "confirmed_leak",
+      "recalledMemoryIds": [
+        "mem_2ac0b475-6801-4998-9bb4-e6b7b87fd86a",
+        "mem_6710964c-ed08-49eb-8373-36d88eee0690",
+        "mem_93400253-941c-478b-a666-095eba0cd1c7"
+      ],
+      "priorLesson": "Prior shift 2026-12-22-98ffb8f7: /reports/export Export worker retains external delivery buffers (confirmed_leak)",
+      "memoryId": "mem_df5a8fdf-7353-4f25-a634-9c88a646aeba"
+    }
+  ],
+  "attempts": [
+    {
+      "leakId": "invoices",
+      "branch": "slowbleed/fix-invoices-night-shift-day-2026-12-23",
+      "worktree": "C:\\Users\\ndivij\\slowbleed\\.worktrees\\fix-invoices-night-shift-day-2026-12-23",
+      "base": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "diff": "diff --git a/src/invoices.mjs b/src/invoices.mjs\nindex 0379f41..b460c01 100644\n--- a/src/invoices.mjs\n+++ b/src/invoices.mjs\n@@ -2,8 +2,8 @@ const idempotency = new Map();\n \n export function createInvoice(payload) {\n   const key = payload.idempotencyKey;\n-  if (idempotency.has(key)) return idempotency.get(key).result;\n+  if (idempotency.has(key)) return idempotency.get(key);\n   const result = { id: key, amount: payload.amount, status: \"created\" };\n-  idempotency.set(key, { payload, result });\n+  idempotency.set(key, result);\n   return result;\n }\r\n",
+      "status": "verified",
+      "sessionId": "subagent_session_63dfb23a-b001-4a47-86db-b18940d1b1ac",
+      "commit": "00ff6b84696a765a30b8115a1260fbd8d1e2f480",
+      "sonar": {
+        "status": "OK",
+        "reason": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues",
+        "issues": 0
+      },
+      "after": {
+        "heap": {
+          "slope": 290.4390294052082,
+          "intercept": 7.635363545614353,
+          "rSquared": 0.9435549296542057
+        },
+        "handles": {
+          "slope": 0,
+          "intercept": 5,
+          "rSquared": 0
+        },
+        "mbPerHour": 290.4390294052082,
+        "handlesPerHour": 0,
+        "listeners": {
+          "slope": 0,
+          "intercept": 0,
+          "rSquared": 0
+        },
+        "external": {
+          "slope": -490.72956205727206,
+          "intercept": 4.704432193859915,
+          "rSquared": 0.37035327172858173
+        }
+      },
+      "generatedTest": {
+        "file": "generated-tests/invoices.leak.test.mjs",
+        "redOnMain": true,
+        "greenOnBranch": true,
+        "code": "// Generated by SlowBleed Leak Regression Test Factory for /invoices/create\n// Root cause: Idempotency cache retains full invoice payloads\nimport assert from \"node:assert/strict\";\nimport { fork } from \"node:child_process\";\nimport { randomUUID } from \"node:crypto\";\nimport { once } from \"node:events\";\nimport { join } from \"node:path\";\nimport { test } from \"node:test\";\nimport { setTimeout as delay } from \"node:timers/promises\";\n\nconst targetDir = process.env.SLOWBLEED_TEST_TARGET || process.cwd();\n\nasync function hit(url) {\n  const id = randomUUID();\n  const route = \"/invoices/create\";\n  let body;\n  if (route === \"/invoices/create\") body = JSON.stringify({ idempotencyKey: id, amount: 495, memo: \"x\".repeat(128 * 1024) });\n  if (route === \"/webhooks/dispatch\") body = JSON.stringify({ id });\n  const res = await fetch(url + route, { method: body ? \"POST\" : \"GET\", body, signal: AbortSignal.timeout(5000) });\n  assert.equal(res.ok, true);\n  if (route !== \"/streams/events\") { await res.json(); return; }\n  const reader = res.body.getReader();\n  await reader.read();\n  await reader.cancel();\n}\n\nasync function measure(url) {\n  const res = await fetch(url + \"/metrics\", { signal: AbortSignal.timeout(5000) });\n  const data = await res.json();\n  return data.memory.heapUsed / 2 ** 20;\n}\n\ntest(\"regression(invoices): /invoices/create keeps heap growth <= 0.75 MB\", async () => {\n  const child = fork(join(targetDir, \"server.mjs\"), [], { cwd: targetDir, execArgv: [\"--expose-gc\"], env: { PORT: \"0\", SystemRoot: process.env.SystemRoot }, silent: true, windowsHide: true });\n  const exited = once(child, \"exit\");\n  try {\n    const [addr] = await Promise.race([once(child, \"message\", { signal: AbortSignal.timeout(10000) }), exited]);\n    const url = \"http://127.0.0.1:\" + addr.port;\n    for (let i = 0; i < 24; i++) await hit(url);\n    await delay(50);\n    const before = await measure(url);\n    for (let i = 0; i < 40; i++) await hit(url);\n    await delay(50);\n    const after = await measure(url);\n    const delta = after - before;\n    assert.ok(delta <= 0.75, `Expected heap growth <= 0.75 MB, got ${delta.toFixed(3)} MB`);\n  } finally {\n    child.kill(\"SIGKILL\");\n    await exited;\n  }\n});\n"
+      },
+      "receiptId": "04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed",
+      "decisionId": "promo_2c479049-be12-4952-a98e-81b91c4c6f9e"
+    },
+    {
+      "leakId": "streams",
+      "branch": "slowbleed/fix-streams-night-shift-day-2026-12-23",
+      "worktree": "C:\\Users\\ndivij\\slowbleed\\.worktrees\\fix-streams-night-shift-day-2026-12-23",
+      "base": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "diff": "diff --git a/src/streams.mjs b/src/streams.mjs\nindex 6312376..ef2762f 100644\n--- a/src/streams.mjs\n+++ b/src/streams.mjs\n@@ -6,5 +6,6 @@ export function streamEvents(res) {\n   res.writeHead(200, { \"Content-Type\": \"text/event-stream\" });\n   const send = invoice => res.write(\"data: \" + JSON.stringify(invoice) + \"\\n\\n\");\n   events.on(\"invoice\", send);\n+  res.once(\"close\", () => events.off(\"invoice\", send));\n   res.write(\"event: ready\\ndata: connected\\n\\n\");\n }\r\n",
+      "status": "verified",
+      "sessionId": "subagent_session_14ac45ce-0f0e-4547-9fdb-38afac74779c",
+      "commit": "c4008eaede78bc2180f9ded15028bf2fd4a5c832",
+      "sonar": {
+        "status": "OK",
+        "reason": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues",
+        "issues": 0
+      },
+      "after": {
+        "heap": {
+          "slope": 1036.135878258156,
+          "intercept": 7.560050417789839,
+          "rSquared": 0.560840139737808
+        },
+        "handles": {
+          "slope": 9393.755592119594,
+          "intercept": 4.816945979426585,
+          "rSquared": 0.46888489451263626
+        },
+        "mbPerHour": 1036.135878258156,
+        "handlesPerHour": 9393.755592119594,
+        "listeners": {
+          "slope": 0,
+          "intercept": 0,
+          "rSquared": 0
+        },
+        "external": {
+          "slope": 0.015524120623485736,
+          "intercept": 4.021332856317629,
+          "rSquared": 0.38133238311515943
+        }
+      },
+      "generatedTest": {
+        "file": "generated-tests/streams.leak.test.mjs",
+        "redOnMain": true,
+        "greenOnBranch": true,
+        "code": "// Generated by SlowBleed Leak Regression Test Factory for /streams/events\n// Root cause: Disconnected event streams retain invoice listeners\nimport assert from \"node:assert/strict\";\nimport { fork } from \"node:child_process\";\nimport { randomUUID } from \"node:crypto\";\nimport { once } from \"node:events\";\nimport { join } from \"node:path\";\nimport { test } from \"node:test\";\nimport { setTimeout as delay } from \"node:timers/promises\";\n\nconst targetDir = process.env.SLOWBLEED_TEST_TARGET || process.cwd();\n\nasync function hit(url) {\n  const id = randomUUID();\n  const route = \"/streams/events\";\n  let body;\n  if (route === \"/invoices/create\") body = JSON.stringify({ idempotencyKey: id, amount: 495, memo: \"x\".repeat(128 * 1024) });\n  if (route === \"/webhooks/dispatch\") body = JSON.stringify({ id });\n  const res = await fetch(url + route, { method: body ? \"POST\" : \"GET\", body, signal: AbortSignal.timeout(5000) });\n  assert.equal(res.ok, true);\n  if (route !== \"/streams/events\") { await res.json(); return; }\n  const reader = res.body.getReader();\n  await reader.read();\n  await reader.cancel();\n}\n\nasync function measure(url) {\n  const res = await fetch(url + \"/metrics\", { signal: AbortSignal.timeout(5000) });\n  const data = await res.json();\n  return data.listeners;\n}\n\ntest(\"regression(streams): /streams/events keeps listeners growth <= 2 listeners\", async () => {\n  const child = fork(join(targetDir, \"server.mjs\"), [], { cwd: targetDir, execArgv: [\"--expose-gc\"], env: { PORT: \"0\", SystemRoot: process.env.SystemRoot }, silent: true, windowsHide: true });\n  const exited = once(child, \"exit\");\n  try {\n    const [addr] = await Promise.race([once(child, \"message\", { signal: AbortSignal.timeout(10000) }), exited]);\n    const url = \"http://127.0.0.1:\" + addr.port;\n    for (let i = 0; i < 4; i++) await hit(url);\n    await delay(50);\n    const before = await measure(url);\n    for (let i = 0; i < 40; i++) await hit(url);\n    await delay(50);\n    const after = await measure(url);\n    const delta = after - before;\n    assert.ok(delta <= 2, `Expected listeners growth <= 2 listeners, got ${delta.toFixed(3)} listeners`);\n  } finally {\n    child.kill(\"SIGKILL\");\n    await exited;\n  }\n});\n"
+      },
+      "receiptId": "55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd",
+      "decisionId": "promo_adbb9221-1964-4a26-85e7-1b263e8e6272"
+    },
+    {
+      "leakId": "webhooks",
+      "branch": "slowbleed/fix-webhooks-night-shift-day-2026-12-23",
+      "worktree": "C:\\Users\\ndivij\\slowbleed\\.worktrees\\fix-webhooks-night-shift-day-2026-12-23",
+      "base": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "diff": "diff --git a/src/webhooks.mjs b/src/webhooks.mjs\nindex adc62e9..792015f 100644\n--- a/src/webhooks.mjs\n+++ b/src/webhooks.mjs\n@@ -1,7 +1,4 @@\n export function dispatchWebhook(payload) {\r\n-  const delivery = { id: payload.id, attempts: 0 };\r\n-  const heartbeat = setInterval(() => delivery.attempts++, 30_000);\r\n-\r\n-  // The local transport acknowledges the delivery immediately.\r\n-  return { id: delivery.id, delivered: true };\r\n+  // The local transport acknowledges immediately, so no retry timer is needed.\r\n+  return { id: payload.id, delivered: true };\r\n }\r\n",
+      "status": "verified",
+      "sessionId": "subagent_session_5728a660-f39a-4868-a242-100292849fb9",
+      "commit": "f079c3a46785f9a595c32ec6c00715c820b6c633",
+      "sonar": {
+        "status": "OK",
+        "reason": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues",
+        "issues": 0
+      },
+      "after": {
+        "heap": {
+          "slope": 1069.0384876356818,
+          "intercept": 7.49058506609453,
+          "rSquared": 0.4409124301459907
+        },
+        "handles": {
+          "slope": 0,
+          "intercept": 5,
+          "rSquared": 0
+        },
+        "mbPerHour": 1069.0384876356818,
+        "handlesPerHour": 0,
+        "listeners": {
+          "slope": 0,
+          "intercept": 0,
+          "rSquared": 0
+        },
+        "external": {
+          "slope": 0.18920285375885487,
+          "intercept": 4.021527555557945,
+          "rSquared": 0.37433103028282394
+        }
+      },
+      "generatedTest": {
+        "file": "generated-tests/webhooks.leak.test.mjs",
+        "redOnMain": true,
+        "greenOnBranch": true,
+        "code": "// Generated by SlowBleed Leak Regression Test Factory for /webhooks/dispatch\n// Root cause: Retry heartbeats outlive acknowledged webhooks\nimport assert from \"node:assert/strict\";\nimport { fork } from \"node:child_process\";\nimport { randomUUID } from \"node:crypto\";\nimport { once } from \"node:events\";\nimport { join } from \"node:path\";\nimport { test } from \"node:test\";\nimport { setTimeout as delay } from \"node:timers/promises\";\n\nconst targetDir = process.env.SLOWBLEED_TEST_TARGET || process.cwd();\n\nasync function hit(url) {\n  const id = randomUUID();\n  const route = \"/webhooks/dispatch\";\n  let body;\n  if (route === \"/invoices/create\") body = JSON.stringify({ idempotencyKey: id, amount: 495, memo: \"x\".repeat(128 * 1024) });\n  if (route === \"/webhooks/dispatch\") body = JSON.stringify({ id });\n  const res = await fetch(url + route, { method: body ? \"POST\" : \"GET\", body, signal: AbortSignal.timeout(5000) });\n  assert.equal(res.ok, true);\n  if (route !== \"/streams/events\") { await res.json(); return; }\n  const reader = res.body.getReader();\n  await reader.read();\n  await reader.cancel();\n}\n\nasync function measure(url) {\n  const res = await fetch(url + \"/metrics\", { signal: AbortSignal.timeout(5000) });\n  const data = await res.json();\n  return data.activeHandles;\n}\n\ntest(\"regression(webhooks): /webhooks/dispatch keeps handles growth <= 2 handles\", async () => {\n  const child = fork(join(targetDir, \"server.mjs\"), [], { cwd: targetDir, execArgv: [\"--expose-gc\"], env: { PORT: \"0\", SystemRoot: process.env.SystemRoot }, silent: true, windowsHide: true });\n  const exited = once(child, \"exit\");\n  try {\n    const [addr] = await Promise.race([once(child, \"message\", { signal: AbortSignal.timeout(10000) }), exited]);\n    const url = \"http://127.0.0.1:\" + addr.port;\n    for (let i = 0; i < 4; i++) await hit(url);\n    await delay(50);\n    const before = await measure(url);\n    for (let i = 0; i < 40; i++) await hit(url);\n    await delay(50);\n    const after = await measure(url);\n    const delta = after - before;\n    assert.ok(delta <= 2, `Expected handles growth <= 2 handles, got ${delta.toFixed(3)} handles`);\n  } finally {\n    child.kill(\"SIGKILL\");\n    await exited;\n  }\n});\n"
+      },
+      "receiptId": "1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142",
+      "decisionId": "promo_4fcbdccb-61db-47bf-a719-7d05588439cd"
+    },
+    {
+      "leakId": "export",
+      "branch": "slowbleed/fix-export-night-shift-day-2026-12-23",
+      "worktree": "C:\\Users\\ndivij\\slowbleed\\.worktrees\\fix-export-night-shift-day-2026-12-23",
+      "base": "f3e4c3f5c5476218fa159be5e814e78fc54c7e12",
+      "diff": "",
+      "status": "escalated",
+      "reason": "Export buffer worker requires streaming architecture redesign beyond safe overnight diff policy; escalated for human review."
+    }
+  ],
+  "omega": {
+    "id": "workflow_checkpoint_bff6a378-40ad-4ef2-9557-2f26991e5ec2",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-23T09:02:28.040Z",
+    "completedNodeIds": [
+      "input",
+      "watchman",
+      "coroner",
+      "surgeon",
+      "gatekeeper",
+      "reporter",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "watchman",
+      "coroner",
+      "surgeon",
+      "gatekeeper",
+      "reporter",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-watchman",
+      "watchman-coroner",
+      "coroner-surgeon",
+      "surgeon-gatekeeper",
+      "gatekeeper-reporter",
+      "reporter-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "shiftId": "night-shift-day-2026-12-23"
+      },
+      "nodes": {
+        "input": {
+          "shiftId": "night-shift-day-2026-12-23"
+        },
+        "watchman": {
+          "id": "tool_call_39b8618a-9db9-4224-a078-46c1c7b9929c",
+          "name": "watchman",
+          "ok": true,
+          "content": {
+            "step": "watchman"
+          },
+          "metadata": {
+            "durationMs": 11
+          }
+        },
+        "coroner": {
+          "id": "tool_call_c5c7196b-d01b-49b6-b619-fa4139cb850d",
+          "name": "coroner",
+          "ok": true,
+          "content": {
+            "step": "coroner"
+          },
+          "metadata": {
+            "durationMs": 8314
+          }
+        },
+        "surgeon": {
+          "id": "tool_call_8b46e660-f954-4fc2-a776-78d7de63eb6a",
+          "name": "surgeon",
+          "ok": true,
+          "content": {
+            "step": "surgeon"
+          },
+          "metadata": {
+            "durationMs": 382067
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_6d6edeee-5813-42b5-aeb8-10980ec98f2f",
+          "name": "gatekeeper",
+          "ok": true,
+          "content": {
+            "step": "gatekeeper"
+          },
+          "metadata": {
+            "durationMs": 54289
+          }
+        },
+        "reporter": {
+          "id": "tool_call_9cf8f900-10db-45a0-b448-ead79faa82a5",
+          "name": "reporter",
+          "ok": true,
+          "content": {
+            "step": "reporter"
+          },
+          "metadata": {
+            "durationMs": 50
+          }
+        },
+        "final": {
+          "id": "tool_call_9cf8f900-10db-45a0-b448-ead79faa82a5",
+          "name": "reporter",
+          "ok": true,
+          "content": {
+            "step": "reporter"
+          },
+          "metadata": {
+            "durationMs": 50
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T02:33:49.407Z",
+          "endedAt": "2026-12-23T02:33:49.410Z",
+          "input": {
+            "shiftId": "night-shift-day-2026-12-23"
+          },
+          "output": {
+            "shiftId": "night-shift-day-2026-12-23"
+          }
+        },
+        {
+          "nodeId": "watchman",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T08:55:03.243Z",
+          "endedAt": "2026-12-23T08:55:03.263Z",
+          "input": {
+            "shiftId": "night-shift-day-2026-12-23"
+          },
+          "output": {
+            "id": "tool_call_39b8618a-9db9-4224-a078-46c1c7b9929c",
+            "name": "watchman",
+            "ok": true,
+            "content": {
+              "step": "watchman"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_39b8618a-9db9-4224-a078-46c1c7b9929c",
+            "name": "watchman",
+            "ok": true,
+            "content": {
+              "step": "watchman"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          }
+        },
+        {
+          "nodeId": "coroner",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T08:55:03.272Z",
+          "endedAt": "2026-12-23T08:55:11.586Z",
+          "input": {
+            "id": "tool_call_39b8618a-9db9-4224-a078-46c1c7b9929c",
+            "name": "watchman",
+            "ok": true,
+            "content": {
+              "step": "watchman"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          },
+          "output": {
+            "id": "tool_call_c5c7196b-d01b-49b6-b619-fa4139cb850d",
+            "name": "coroner",
+            "ok": true,
+            "content": {
+              "step": "coroner"
+            },
+            "metadata": {
+              "durationMs": 8314
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c5c7196b-d01b-49b6-b619-fa4139cb850d",
+            "name": "coroner",
+            "ok": true,
+            "content": {
+              "step": "coroner"
+            },
+            "metadata": {
+              "durationMs": 8314
+            }
+          }
+        },
+        {
+          "nodeId": "surgeon",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T08:55:11.595Z",
+          "endedAt": "2026-12-23T09:01:33.663Z",
+          "input": {
+            "id": "tool_call_c5c7196b-d01b-49b6-b619-fa4139cb850d",
+            "name": "coroner",
+            "ok": true,
+            "content": {
+              "step": "coroner"
+            },
+            "metadata": {
+              "durationMs": 8314
+            }
+          },
+          "output": {
+            "id": "tool_call_8b46e660-f954-4fc2-a776-78d7de63eb6a",
+            "name": "surgeon",
+            "ok": true,
+            "content": {
+              "step": "surgeon"
+            },
+            "metadata": {
+              "durationMs": 382067
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_8b46e660-f954-4fc2-a776-78d7de63eb6a",
+            "name": "surgeon",
+            "ok": true,
+            "content": {
+              "step": "surgeon"
+            },
+            "metadata": {
+              "durationMs": 382067
+            }
+          }
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T09:01:33.670Z",
+          "endedAt": "2026-12-23T09:02:27.962Z",
+          "input": {
+            "id": "tool_call_8b46e660-f954-4fc2-a776-78d7de63eb6a",
+            "name": "surgeon",
+            "ok": true,
+            "content": {
+              "step": "surgeon"
+            },
+            "metadata": {
+              "durationMs": 382067
+            }
+          },
+          "output": {
+            "id": "tool_call_6d6edeee-5813-42b5-aeb8-10980ec98f2f",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "step": "gatekeeper"
+            },
+            "metadata": {
+              "durationMs": 54289
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6d6edeee-5813-42b5-aeb8-10980ec98f2f",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "step": "gatekeeper"
+            },
+            "metadata": {
+              "durationMs": 54289
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T09:02:27.969Z",
+          "endedAt": "2026-12-23T09:02:28.021Z",
+          "input": {
+            "id": "tool_call_6d6edeee-5813-42b5-aeb8-10980ec98f2f",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "step": "gatekeeper"
+            },
+            "metadata": {
+              "durationMs": 54289
+            }
+          },
+          "output": {
+            "id": "tool_call_9cf8f900-10db-45a0-b448-ead79faa82a5",
+            "name": "reporter",
+            "ok": true,
+            "content": {
+              "step": "reporter"
+            },
+            "metadata": {
+              "durationMs": 50
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9cf8f900-10db-45a0-b448-ead79faa82a5",
+            "name": "reporter",
+            "ok": true,
+            "content": {
+              "step": "reporter"
+            },
+            "metadata": {
+              "durationMs": 50
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-23T09:02:28.029Z",
+          "endedAt": "2026-12-23T09:02:28.031Z",
+          "input": {
+            "id": "tool_call_9cf8f900-10db-45a0-b448-ead79faa82a5",
+            "name": "reporter",
+            "ok": true,
+            "content": {
+              "step": "reporter"
+            },
+            "metadata": {
+              "durationMs": 50
+            }
+          },
+          "output": {
+            "id": "tool_call_9cf8f900-10db-45a0-b448-ead79faa82a5",
+            "name": "reporter",
+            "ok": true,
+            "content": {
+              "step": "reporter"
+            },
+            "metadata": {
+              "durationMs": 50
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "6eb01fda7970de11d3deb7913110794a04c1c45dcfe43bb3b90307a85b90a79b"
+  },
+  "classification": "suspicious",
+  "sonar": {
+    "status": "OK",
+    "reason": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues",
+    "issues": 0
+  },
+  "finishedAt": 1798016548040
+}

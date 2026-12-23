@@ -1,0 +1,5 @@
+Fixed `/streams/events` in `src/streams.mjs`. Disconnected streams now remove their own invoice listeners.
+
+- One line added; no other files changed.
+- All four existing tests passed.
+- No commit made.

@@ -1,0 +1,219 @@
+{"timestamp":1797993229413,"type":"checkpoint","message":"Superstep 0 · after_superstep · input"}
+{"timestamp":1797993229421,"type":"step_started","message":"Started watchman","step":"watchman"}
+{"timestamp":1797993350553,"type":"soak_cycle","message":"Watchman recorded cycle 1","step":"watchman"}
+{"timestamp":1797993470539,"type":"soak_cycle","message":"Watchman recorded cycle 2","step":"watchman"}
+{"timestamp":1797993590560,"type":"soak_cycle","message":"Watchman recorded cycle 3","step":"watchman"}
+{"timestamp":1797993710544,"type":"soak_cycle","message":"Watchman recorded cycle 4","step":"watchman"}
+{"timestamp":1797993830544,"type":"soak_cycle","message":"Watchman recorded cycle 5","step":"watchman"}
+{"timestamp":1797993950538,"type":"soak_cycle","message":"Watchman recorded cycle 6","step":"watchman"}
+{"timestamp":1797994070537,"type":"soak_cycle","message":"Watchman recorded cycle 7","step":"watchman"}
+{"timestamp":1797994190547,"type":"soak_cycle","message":"Watchman recorded cycle 8","step":"watchman"}
+{"timestamp":1797994310535,"type":"soak_cycle","message":"Watchman recorded cycle 9","step":"watchman"}
+{"timestamp":1797994430548,"type":"soak_cycle","message":"Watchman recorded cycle 10","step":"watchman"}
+{"timestamp":1797994550535,"type":"soak_cycle","message":"Watchman recorded cycle 11","step":"watchman"}
+{"timestamp":1797994670527,"type":"soak_cycle","message":"Watchman recorded cycle 12","step":"watchman"}
+{"timestamp":1797994790541,"type":"soak_cycle","message":"Watchman recorded cycle 13","step":"watchman"}
+{"timestamp":1797994910551,"type":"soak_cycle","message":"Watchman recorded cycle 14","step":"watchman"}
+{"timestamp":1797995055874,"type":"crash_recovered","message":"Process interrupted at step watchman; resumed from checkpoint without repeating finished steps","step":"watchman"}
+{"timestamp":1797995055910,"type":"step_started","message":"Started watchman","step":"watchman"}
+{"timestamp":1797995176974,"type":"soak_cycle","message":"Watchman recorded cycle 15","step":"watchman"}
+{"timestamp":1797995296974,"type":"soak_cycle","message":"Watchman recorded cycle 16","step":"watchman"}
+{"timestamp":1797995416971,"type":"soak_cycle","message":"Watchman recorded cycle 17","step":"watchman"}
+{"timestamp":1797995536972,"type":"soak_cycle","message":"Watchman recorded cycle 18","step":"watchman"}
+{"timestamp":1797995656969,"type":"soak_cycle","message":"Watchman recorded cycle 19","step":"watchman"}
+{"timestamp":1797995776970,"type":"soak_cycle","message":"Watchman recorded cycle 20","step":"watchman"}
+{"timestamp":1797995896963,"type":"soak_cycle","message":"Watchman recorded cycle 21","step":"watchman"}
+{"timestamp":1797996016966,"type":"soak_cycle","message":"Watchman recorded cycle 22","step":"watchman"}
+{"timestamp":1797996137026,"type":"soak_cycle","message":"Watchman recorded cycle 23","step":"watchman"}
+{"timestamp":1797996256975,"type":"soak_cycle","message":"Watchman recorded cycle 24","step":"watchman"}
+{"timestamp":1797996376997,"type":"soak_cycle","message":"Watchman recorded cycle 25","step":"watchman"}
+{"timestamp":1797996496828,"type":"soak_cycle","message":"Watchman recorded cycle 26","step":"watchman"}
+{"timestamp":1797996617006,"type":"soak_cycle","message":"Watchman recorded cycle 27","step":"watchman"}
+{"timestamp":1797996737004,"type":"soak_cycle","message":"Watchman recorded cycle 28","step":"watchman"}
+{"timestamp":1797996857023,"type":"soak_cycle","message":"Watchman recorded cycle 29","step":"watchman"}
+{"timestamp":1797996976971,"type":"soak_cycle","message":"Watchman recorded cycle 30","step":"watchman"}
+{"timestamp":1797997097029,"type":"soak_cycle","message":"Watchman recorded cycle 31","step":"watchman"}
+{"timestamp":1797997217007,"type":"soak_cycle","message":"Watchman recorded cycle 32","step":"watchman"}
+{"timestamp":1797997337009,"type":"soak_cycle","message":"Watchman recorded cycle 33","step":"watchman"}
+{"timestamp":1797997456996,"type":"soak_cycle","message":"Watchman recorded cycle 34","step":"watchman"}
+{"timestamp":1797997577003,"type":"soak_cycle","message":"Watchman recorded cycle 35","step":"watchman"}
+{"timestamp":1797997696985,"type":"soak_cycle","message":"Watchman recorded cycle 36","step":"watchman"}
+{"timestamp":1797997816997,"type":"soak_cycle","message":"Watchman recorded cycle 37","step":"watchman"}
+{"timestamp":1797997936974,"type":"soak_cycle","message":"Watchman recorded cycle 38","step":"watchman"}
+{"timestamp":1797998057005,"type":"soak_cycle","message":"Watchman recorded cycle 39","step":"watchman"}
+{"timestamp":1797998176993,"type":"soak_cycle","message":"Watchman recorded cycle 40","step":"watchman"}
+{"timestamp":1797998297011,"type":"soak_cycle","message":"Watchman recorded cycle 41","step":"watchman"}
+{"timestamp":1797998417007,"type":"soak_cycle","message":"Watchman recorded cycle 42","step":"watchman"}
+{"timestamp":1797998537025,"type":"soak_cycle","message":"Watchman recorded cycle 43","step":"watchman"}
+{"timestamp":1797998657021,"type":"soak_cycle","message":"Watchman recorded cycle 44","step":"watchman"}
+{"timestamp":1797998776992,"type":"soak_cycle","message":"Watchman recorded cycle 45","step":"watchman"}
+{"timestamp":1797998897011,"type":"soak_cycle","message":"Watchman recorded cycle 46","step":"watchman"}
+{"timestamp":1797999017009,"type":"soak_cycle","message":"Watchman recorded cycle 47","step":"watchman"}
+{"timestamp":1797999137001,"type":"soak_cycle","message":"Watchman recorded cycle 48","step":"watchman"}
+{"timestamp":1797999257011,"type":"soak_cycle","message":"Watchman recorded cycle 49","step":"watchman"}
+{"timestamp":1797999377008,"type":"soak_cycle","message":"Watchman recorded cycle 50","step":"watchman"}
+{"timestamp":1797999496966,"type":"soak_cycle","message":"Watchman recorded cycle 51","step":"watchman"}
+{"timestamp":1797999617011,"type":"soak_cycle","message":"Watchman recorded cycle 52","step":"watchman"}
+{"timestamp":1797999737012,"type":"soak_cycle","message":"Watchman recorded cycle 53","step":"watchman"}
+{"timestamp":1797999857007,"type":"soak_cycle","message":"Watchman recorded cycle 54","step":"watchman"}
+{"timestamp":1797999976994,"type":"soak_cycle","message":"Watchman recorded cycle 55","step":"watchman"}
+{"timestamp":1798000097011,"type":"soak_cycle","message":"Watchman recorded cycle 56","step":"watchman"}
+{"timestamp":1798000217008,"type":"soak_cycle","message":"Watchman recorded cycle 57","step":"watchman"}
+{"timestamp":1798000337008,"type":"soak_cycle","message":"Watchman recorded cycle 58","step":"watchman"}
+{"timestamp":1798000456998,"type":"soak_cycle","message":"Watchman recorded cycle 59","step":"watchman"}
+{"timestamp":1798000577009,"type":"soak_cycle","message":"Watchman recorded cycle 60","step":"watchman"}
+{"timestamp":1798000697014,"type":"soak_cycle","message":"Watchman recorded cycle 61","step":"watchman"}
+{"timestamp":1798000817005,"type":"soak_cycle","message":"Watchman recorded cycle 62","step":"watchman"}
+{"timestamp":1798000937018,"type":"soak_cycle","message":"Watchman recorded cycle 63","step":"watchman"}
+{"timestamp":1798001057023,"type":"soak_cycle","message":"Watchman recorded cycle 64","step":"watchman"}
+{"timestamp":1798001177003,"type":"soak_cycle","message":"Watchman recorded cycle 65","step":"watchman"}
+{"timestamp":1798001297010,"type":"soak_cycle","message":"Watchman recorded cycle 66","step":"watchman"}
+{"timestamp":1798001417003,"type":"soak_cycle","message":"Watchman recorded cycle 67","step":"watchman"}
+{"timestamp":1798001537018,"type":"soak_cycle","message":"Watchman recorded cycle 68","step":"watchman"}
+{"timestamp":1798001657009,"type":"soak_cycle","message":"Watchman recorded cycle 69","step":"watchman"}
+{"timestamp":1798002335903,"type":"soak_cycle","message":"Watchman recorded cycle 70","step":"watchman"}
+{"timestamp":1798002335941,"type":"soak_cycle","message":"Watchman recorded cycle 71","step":"watchman"}
+{"timestamp":1798002335969,"type":"soak_cycle","message":"Watchman recorded cycle 72","step":"watchman"}
+{"timestamp":1798002336001,"type":"soak_cycle","message":"Watchman recorded cycle 73","step":"watchman"}
+{"timestamp":1798002336034,"type":"soak_cycle","message":"Watchman recorded cycle 74","step":"watchman"}
+{"timestamp":1798002376989,"type":"soak_cycle","message":"Watchman recorded cycle 75","step":"watchman"}
+{"timestamp":1798002496958,"type":"soak_cycle","message":"Watchman recorded cycle 76","step":"watchman"}
+{"timestamp":1798002616997,"type":"soak_cycle","message":"Watchman recorded cycle 77","step":"watchman"}
+{"timestamp":1798002737029,"type":"soak_cycle","message":"Watchman recorded cycle 78","step":"watchman"}
+{"timestamp":1798002857018,"type":"soak_cycle","message":"Watchman recorded cycle 79","step":"watchman"}
+{"timestamp":1798002977008,"type":"soak_cycle","message":"Watchman recorded cycle 80","step":"watchman"}
+{"timestamp":1798003097011,"type":"soak_cycle","message":"Watchman recorded cycle 81","step":"watchman"}
+{"timestamp":1798003216995,"type":"soak_cycle","message":"Watchman recorded cycle 82","step":"watchman"}
+{"timestamp":1798003337013,"type":"soak_cycle","message":"Watchman recorded cycle 83","step":"watchman"}
+{"timestamp":1798003457046,"type":"soak_cycle","message":"Watchman recorded cycle 84","step":"watchman"}
+{"timestamp":1798003577019,"type":"soak_cycle","message":"Watchman recorded cycle 85","step":"watchman"}
+{"timestamp":1798003697013,"type":"soak_cycle","message":"Watchman recorded cycle 86","step":"watchman"}
+{"timestamp":1798003817013,"type":"soak_cycle","message":"Watchman recorded cycle 87","step":"watchman"}
+{"timestamp":1798003936991,"type":"soak_cycle","message":"Watchman recorded cycle 88","step":"watchman"}
+{"timestamp":1798004056998,"type":"soak_cycle","message":"Watchman recorded cycle 89","step":"watchman"}
+{"timestamp":1798004683925,"type":"soak_cycle","message":"Watchman recorded cycle 90","step":"watchman"}
+{"timestamp":1798004683959,"type":"soak_cycle","message":"Watchman recorded cycle 91","step":"watchman"}
+{"timestamp":1798004683983,"type":"soak_cycle","message":"Watchman recorded cycle 92","step":"watchman"}
+{"timestamp":1798004684022,"type":"soak_cycle","message":"Watchman recorded cycle 93","step":"watchman"}
+{"timestamp":1798004684054,"type":"soak_cycle","message":"Watchman recorded cycle 94","step":"watchman"}
+{"timestamp":1798004776964,"type":"soak_cycle","message":"Watchman recorded cycle 95","step":"watchman"}
+{"timestamp":1798004896978,"type":"soak_cycle","message":"Watchman recorded cycle 96","step":"watchman"}
+{"timestamp":1798005016987,"type":"soak_cycle","message":"Watchman recorded cycle 97","step":"watchman"}
+{"timestamp":1798005137003,"type":"soak_cycle","message":"Watchman recorded cycle 98","step":"watchman"}
+{"timestamp":1798005257009,"type":"soak_cycle","message":"Watchman recorded cycle 99","step":"watchman"}
+{"timestamp":1798005377019,"type":"soak_cycle","message":"Watchman recorded cycle 100","step":"watchman"}
+{"timestamp":1798005497026,"type":"soak_cycle","message":"Watchman recorded cycle 101","step":"watchman"}
+{"timestamp":1798005616834,"type":"soak_cycle","message":"Watchman recorded cycle 102","step":"watchman"}
+{"timestamp":1798005737021,"type":"soak_cycle","message":"Watchman recorded cycle 103","step":"watchman"}
+{"timestamp":1798005857014,"type":"soak_cycle","message":"Watchman recorded cycle 104","step":"watchman"}
+{"timestamp":1798005976982,"type":"soak_cycle","message":"Watchman recorded cycle 105","step":"watchman"}
+{"timestamp":1798006097000,"type":"soak_cycle","message":"Watchman recorded cycle 106","step":"watchman"}
+{"timestamp":1798006217017,"type":"soak_cycle","message":"Watchman recorded cycle 107","step":"watchman"}
+{"timestamp":1798006336976,"type":"soak_cycle","message":"Watchman recorded cycle 108","step":"watchman"}
+{"timestamp":1798006457006,"type":"soak_cycle","message":"Watchman recorded cycle 109","step":"watchman"}
+{"timestamp":1798006577007,"type":"soak_cycle","message":"Watchman recorded cycle 110","step":"watchman"}
+{"timestamp":1798006697016,"type":"soak_cycle","message":"Watchman recorded cycle 111","step":"watchman"}
+{"timestamp":1798006817030,"type":"soak_cycle","message":"Watchman recorded cycle 112","step":"watchman"}
+{"timestamp":1798006936994,"type":"soak_cycle","message":"Watchman recorded cycle 113","step":"watchman"}
+{"timestamp":1798007057000,"type":"soak_cycle","message":"Watchman recorded cycle 114","step":"watchman"}
+{"timestamp":1798007333905,"type":"soak_cycle","message":"Watchman recorded cycle 115","step":"watchman"}
+{"timestamp":1798007333940,"type":"soak_cycle","message":"Watchman recorded cycle 116","step":"watchman"}
+{"timestamp":1798007416988,"type":"soak_cycle","message":"Watchman recorded cycle 117","step":"watchman"}
+{"timestamp":1798007537002,"type":"soak_cycle","message":"Watchman recorded cycle 118","step":"watchman"}
+{"timestamp":1798007657016,"type":"soak_cycle","message":"Watchman recorded cycle 119","step":"watchman"}
+{"timestamp":1798007811758,"type":"crash_recovered","message":"Process interrupted at step watchman; resumed from checkpoint without repeating finished steps","step":"watchman"}
+{"timestamp":1798007811832,"type":"step_started","message":"Started watchman","step":"watchman"}
+{"timestamp":1798007933190,"type":"soak_cycle","message":"Watchman recorded cycle 120","step":"watchman"}
+{"timestamp":1798008053239,"type":"soak_cycle","message":"Watchman recorded cycle 121","step":"watchman"}
+{"timestamp":1798008173248,"type":"soak_cycle","message":"Watchman recorded cycle 122","step":"watchman"}
+{"timestamp":1798008293215,"type":"soak_cycle","message":"Watchman recorded cycle 123","step":"watchman"}
+{"timestamp":1798008413222,"type":"soak_cycle","message":"Watchman recorded cycle 124","step":"watchman"}
+{"timestamp":1798008533234,"type":"soak_cycle","message":"Watchman recorded cycle 125","step":"watchman"}
+{"timestamp":1798008653189,"type":"soak_cycle","message":"Watchman recorded cycle 126","step":"watchman"}
+{"timestamp":1798008773226,"type":"soak_cycle","message":"Watchman recorded cycle 127","step":"watchman"}
+{"timestamp":1798008893230,"type":"soak_cycle","message":"Watchman recorded cycle 128","step":"watchman"}
+{"timestamp":1798009013236,"type":"soak_cycle","message":"Watchman recorded cycle 129","step":"watchman"}
+{"timestamp":1798009133231,"type":"soak_cycle","message":"Watchman recorded cycle 130","step":"watchman"}
+{"timestamp":1798009253199,"type":"soak_cycle","message":"Watchman recorded cycle 131","step":"watchman"}
+{"timestamp":1798009373225,"type":"soak_cycle","message":"Watchman recorded cycle 132","step":"watchman"}
+{"timestamp":1798009493220,"type":"soak_cycle","message":"Watchman recorded cycle 133","step":"watchman"}
+{"timestamp":1798009613234,"type":"soak_cycle","message":"Watchman recorded cycle 134","step":"watchman"}
+{"timestamp":1798009733247,"type":"soak_cycle","message":"Watchman recorded cycle 135","step":"watchman"}
+{"timestamp":1798009853236,"type":"soak_cycle","message":"Watchman recorded cycle 136","step":"watchman"}
+{"timestamp":1798009973219,"type":"soak_cycle","message":"Watchman recorded cycle 137","step":"watchman"}
+{"timestamp":1798010093234,"type":"soak_cycle","message":"Watchman recorded cycle 138","step":"watchman"}
+{"timestamp":1798010213226,"type":"soak_cycle","message":"Watchman recorded cycle 139","step":"watchman"}
+{"timestamp":1798010333219,"type":"soak_cycle","message":"Watchman recorded cycle 140","step":"watchman"}
+{"timestamp":1798010453230,"type":"soak_cycle","message":"Watchman recorded cycle 141","step":"watchman"}
+{"timestamp":1798010573228,"type":"soak_cycle","message":"Watchman recorded cycle 142","step":"watchman"}
+{"timestamp":1798010693238,"type":"soak_cycle","message":"Watchman recorded cycle 143","step":"watchman"}
+{"timestamp":1798010813234,"type":"soak_cycle","message":"Watchman recorded cycle 144","step":"watchman"}
+{"timestamp":1798010933235,"type":"soak_cycle","message":"Watchman recorded cycle 145","step":"watchman"}
+{"timestamp":1798011053203,"type":"soak_cycle","message":"Watchman recorded cycle 146","step":"watchman"}
+{"timestamp":1798011173242,"type":"soak_cycle","message":"Watchman recorded cycle 147","step":"watchman"}
+{"timestamp":1798011293225,"type":"soak_cycle","message":"Watchman recorded cycle 148","step":"watchman"}
+{"timestamp":1798011413236,"type":"soak_cycle","message":"Watchman recorded cycle 149","step":"watchman"}
+{"timestamp":1798011533214,"type":"soak_cycle","message":"Watchman recorded cycle 150","step":"watchman"}
+{"timestamp":1798011653236,"type":"soak_cycle","message":"Watchman recorded cycle 151","step":"watchman"}
+{"timestamp":1798011773234,"type":"soak_cycle","message":"Watchman recorded cycle 152","step":"watchman"}
+{"timestamp":1798011893256,"type":"soak_cycle","message":"Watchman recorded cycle 153","step":"watchman"}
+{"timestamp":1798012013229,"type":"soak_cycle","message":"Watchman recorded cycle 154","step":"watchman"}
+{"timestamp":1798012133244,"type":"soak_cycle","message":"Watchman recorded cycle 155","step":"watchman"}
+{"timestamp":1798012253229,"type":"soak_cycle","message":"Watchman recorded cycle 156","step":"watchman"}
+{"timestamp":1798012373223,"type":"soak_cycle","message":"Watchman recorded cycle 157","step":"watchman"}
+{"timestamp":1798012493220,"type":"soak_cycle","message":"Watchman recorded cycle 158","step":"watchman"}
+{"timestamp":1798012613230,"type":"soak_cycle","message":"Watchman recorded cycle 159","step":"watchman"}
+{"timestamp":1798012733232,"type":"soak_cycle","message":"Watchman recorded cycle 160","step":"watchman"}
+{"timestamp":1798012853199,"type":"soak_cycle","message":"Watchman recorded cycle 161","step":"watchman"}
+{"timestamp":1798012973239,"type":"soak_cycle","message":"Watchman recorded cycle 162","step":"watchman"}
+{"timestamp":1798013093219,"type":"soak_cycle","message":"Watchman recorded cycle 163","step":"watchman"}
+{"timestamp":1798013213242,"type":"soak_cycle","message":"Watchman recorded cycle 164","step":"watchman"}
+{"timestamp":1798013333232,"type":"soak_cycle","message":"Watchman recorded cycle 165","step":"watchman"}
+{"timestamp":1798013453222,"type":"soak_cycle","message":"Watchman recorded cycle 166","step":"watchman"}
+{"timestamp":1798013573215,"type":"soak_cycle","message":"Watchman recorded cycle 167","step":"watchman"}
+{"timestamp":1798013693234,"type":"soak_cycle","message":"Watchman recorded cycle 168","step":"watchman"}
+{"timestamp":1798013813226,"type":"soak_cycle","message":"Watchman recorded cycle 169","step":"watchman"}
+{"timestamp":1798013933233,"type":"soak_cycle","message":"Watchman recorded cycle 170","step":"watchman"}
+{"timestamp":1798014053232,"type":"soak_cycle","message":"Watchman recorded cycle 171","step":"watchman"}
+{"timestamp":1798014173225,"type":"soak_cycle","message":"Watchman recorded cycle 172","step":"watchman"}
+{"timestamp":1798014293221,"type":"soak_cycle","message":"Watchman recorded cycle 173","step":"watchman"}
+{"timestamp":1798014413236,"type":"soak_cycle","message":"Watchman recorded cycle 174","step":"watchman"}
+{"timestamp":1798014533223,"type":"soak_cycle","message":"Watchman recorded cycle 175","step":"watchman"}
+{"timestamp":1798014653239,"type":"soak_cycle","message":"Watchman recorded cycle 176","step":"watchman"}
+{"timestamp":1798014773237,"type":"soak_cycle","message":"Watchman recorded cycle 177","step":"watchman"}
+{"timestamp":1798014893234,"type":"soak_cycle","message":"Watchman recorded cycle 178","step":"watchman"}
+{"timestamp":1798015013397,"type":"soak_cycle","message":"Watchman recorded cycle 179","step":"watchman"}
+{"timestamp":1798015133221,"type":"soak_cycle","message":"Watchman recorded cycle 180","step":"watchman"}
+{"timestamp":1798015253206,"type":"soak_cycle","message":"Watchman recorded cycle 181","step":"watchman"}
+{"timestamp":1798015373213,"type":"soak_cycle","message":"Watchman recorded cycle 182","step":"watchman"}
+{"timestamp":1798015493227,"type":"soak_cycle","message":"Watchman recorded cycle 183","step":"watchman"}
+{"timestamp":1798015613240,"type":"soak_cycle","message":"Watchman recorded cycle 184","step":"watchman"}
+{"timestamp":1798015733237,"type":"soak_cycle","message":"Watchman recorded cycle 185","step":"watchman"}
+{"timestamp":1798015853232,"type":"soak_cycle","message":"Watchman recorded cycle 186","step":"watchman"}
+{"timestamp":1798015973221,"type":"soak_cycle","message":"Watchman recorded cycle 187","step":"watchman"}
+{"timestamp":1798016103174,"type":"crash_recovered","message":"Process interrupted at step watchman; resumed from checkpoint without repeating finished steps","step":"watchman"}
+{"timestamp":1798016103255,"type":"step_started","message":"Started watchman","step":"watchman"}
+{"timestamp":1798016103259,"type":"classification","message":"Mixed traffic: suspicious","step":"watchman"}
+{"timestamp":1798016103268,"type":"checkpoint","message":"Superstep 1 · after_superstep · input, watchman","step":"watchman"}
+{"timestamp":1798016103275,"type":"step_started","message":"Started coroner","step":"coroner"}
+{"timestamp":1798016105646,"type":"diagnosis","message":"/invoices/create · confirmed_leak · Idempotency cache retains full invoice payloads · recalled 3 Omega episodes","step":"coroner"}
+{"timestamp":1798016107625,"type":"diagnosis","message":"/streams/events · confirmed_leak · Disconnected event streams retain invoice listeners · recalled 3 Omega episodes","step":"coroner"}
+{"timestamp":1798016109615,"type":"diagnosis","message":"/webhooks/dispatch · confirmed_leak · Retry heartbeats outlive acknowledged webhooks · recalled 3 Omega episodes","step":"coroner"}
+{"timestamp":1798016111581,"type":"diagnosis","message":"/reports/export · confirmed_leak · Export worker retains external delivery buffers · recalled 3 Omega episodes","step":"coroner"}
+{"timestamp":1798016111591,"type":"checkpoint","message":"Superstep 2 · after_superstep · input, watchman, coroner","step":"coroner"}
+{"timestamp":1798016111600,"type":"step_started","message":"Started surgeon","step":"surgeon"}
+{"timestamp":1798016212831,"type":"repair","message":"invoices · 00ff6b84696a765a30b8115a1260fbd8d1e2f480","step":"surgeon"}
+{"timestamp":1798016354994,"type":"repair","message":"streams · c4008eaede78bc2180f9ded15028bf2fd4a5c832","step":"surgeon"}
+{"timestamp":1798016492146,"type":"repair","message":"webhooks · f079c3a46785f9a595c32ec6c00715c820b6c633","step":"surgeon"}
+{"timestamp":1798016493660,"type":"repair","message":"export · Export buffer worker requires streaming architecture redesign beyond safe overnight diff policy; escalated for human review.","step":"surgeon"}
+{"timestamp":1798016493667,"type":"checkpoint","message":"Superstep 3 · after_superstep · input, watchman, coroner, surgeon","step":"surgeon"}
+{"timestamp":1798016493676,"type":"step_started","message":"Started gatekeeper","step":"gatekeeper"}
+{"timestamp":1798016499869,"type":"sonar","message":"OK · N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues","step":"gatekeeper"}
+{"timestamp":1798016516267,"type":"verified","message":"invoices · 7 confirmation samples · 04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed","step":"gatekeeper"}
+{"timestamp":1798016532061,"type":"verified","message":"streams · 7 confirmation samples · 55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd","step":"gatekeeper"}
+{"timestamp":1798016547958,"type":"verified","message":"webhooks · 7 confirmation samples · 1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142","step":"gatekeeper"}
+{"timestamp":1798016547966,"type":"checkpoint","message":"Superstep 4 · after_superstep · input, watchman, coroner, surgeon, gatekeeper","step":"gatekeeper"}
+{"timestamp":1798016547975,"type":"step_started","message":"Started reporter","step":"reporter"}
+{"timestamp":1798016548025,"type":"checkpoint","message":"Superstep 5 · after_superstep · input, watchman, coroner, surgeon, gatekeeper, reporter","step":"reporter"}
+{"timestamp":1798016548036,"type":"checkpoint","message":"Superstep 6 · after_superstep · input, watchman, coroner, surgeon, gatekeeper, reporter, final"}
+{"timestamp":1798016548046,"type":"checkpoint","message":"Superstep 6 · finished · input, watchman, coroner, surgeon, gatekeeper, reporter, final"}

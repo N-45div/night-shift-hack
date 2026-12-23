@@ -1,0 +1,219 @@
+2026-12-23T02:33:49.413Z [shift] Superstep 0 · after_superstep · input
+2026-12-23T02:33:49.421Z [watchman] Started watchman
+2026-12-23T02:35:50.553Z [watchman] Watchman recorded cycle 1
+2026-12-23T02:37:50.539Z [watchman] Watchman recorded cycle 2
+2026-12-23T02:39:50.560Z [watchman] Watchman recorded cycle 3
+2026-12-23T02:41:50.544Z [watchman] Watchman recorded cycle 4
+2026-12-23T02:43:50.544Z [watchman] Watchman recorded cycle 5
+2026-12-23T02:45:50.538Z [watchman] Watchman recorded cycle 6
+2026-12-23T02:47:50.537Z [watchman] Watchman recorded cycle 7
+2026-12-23T02:49:50.547Z [watchman] Watchman recorded cycle 8
+2026-12-23T02:51:50.535Z [watchman] Watchman recorded cycle 9
+2026-12-23T02:53:50.548Z [watchman] Watchman recorded cycle 10
+2026-12-23T02:55:50.535Z [watchman] Watchman recorded cycle 11
+2026-12-23T02:57:50.527Z [watchman] Watchman recorded cycle 12
+2026-12-23T02:59:50.541Z [watchman] Watchman recorded cycle 13
+2026-12-23T03:01:50.551Z [watchman] Watchman recorded cycle 14
+2026-12-23T03:04:15.874Z [watchman] Process interrupted at step watchman; resumed from checkpoint without repeating finished steps
+2026-12-23T03:04:15.910Z [watchman] Started watchman
+2026-12-23T03:06:16.974Z [watchman] Watchman recorded cycle 15
+2026-12-23T03:08:16.974Z [watchman] Watchman recorded cycle 16
+2026-12-23T03:10:16.971Z [watchman] Watchman recorded cycle 17
+2026-12-23T03:12:16.972Z [watchman] Watchman recorded cycle 18
+2026-12-23T03:14:16.969Z [watchman] Watchman recorded cycle 19
+2026-12-23T03:16:16.970Z [watchman] Watchman recorded cycle 20
+2026-12-23T03:18:16.963Z [watchman] Watchman recorded cycle 21
+2026-12-23T03:20:16.966Z [watchman] Watchman recorded cycle 22
+2026-12-23T03:22:17.026Z [watchman] Watchman recorded cycle 23
+2026-12-23T03:24:16.975Z [watchman] Watchman recorded cycle 24
+2026-12-23T03:26:16.997Z [watchman] Watchman recorded cycle 25
+2026-12-23T03:28:16.828Z [watchman] Watchman recorded cycle 26
+2026-12-23T03:30:17.006Z [watchman] Watchman recorded cycle 27
+2026-12-23T03:32:17.004Z [watchman] Watchman recorded cycle 28
+2026-12-23T03:34:17.023Z [watchman] Watchman recorded cycle 29
+2026-12-23T03:36:16.971Z [watchman] Watchman recorded cycle 30
+2026-12-23T03:38:17.029Z [watchman] Watchman recorded cycle 31
+2026-12-23T03:40:17.007Z [watchman] Watchman recorded cycle 32
+2026-12-23T03:42:17.009Z [watchman] Watchman recorded cycle 33
+2026-12-23T03:44:16.996Z [watchman] Watchman recorded cycle 34
+2026-12-23T03:46:17.003Z [watchman] Watchman recorded cycle 35
+2026-12-23T03:48:16.985Z [watchman] Watchman recorded cycle 36
+2026-12-23T03:50:16.997Z [watchman] Watchman recorded cycle 37
+2026-12-23T03:52:16.974Z [watchman] Watchman recorded cycle 38
+2026-12-23T03:54:17.005Z [watchman] Watchman recorded cycle 39
+2026-12-23T03:56:16.993Z [watchman] Watchman recorded cycle 40
+2026-12-23T03:58:17.011Z [watchman] Watchman recorded cycle 41
+2026-12-23T04:00:17.007Z [watchman] Watchman recorded cycle 42
+2026-12-23T04:02:17.025Z [watchman] Watchman recorded cycle 43
+2026-12-23T04:04:17.021Z [watchman] Watchman recorded cycle 44
+2026-12-23T04:06:16.992Z [watchman] Watchman recorded cycle 45
+2026-12-23T04:08:17.011Z [watchman] Watchman recorded cycle 46
+2026-12-23T04:10:17.009Z [watchman] Watchman recorded cycle 47
+2026-12-23T04:12:17.001Z [watchman] Watchman recorded cycle 48
+2026-12-23T04:14:17.011Z [watchman] Watchman recorded cycle 49
+2026-12-23T04:16:17.008Z [watchman] Watchman recorded cycle 50
+2026-12-23T04:18:16.966Z [watchman] Watchman recorded cycle 51
+2026-12-23T04:20:17.011Z [watchman] Watchman recorded cycle 52
+2026-12-23T04:22:17.012Z [watchman] Watchman recorded cycle 53
+2026-12-23T04:24:17.007Z [watchman] Watchman recorded cycle 54
+2026-12-23T04:26:16.994Z [watchman] Watchman recorded cycle 55
+2026-12-23T04:28:17.011Z [watchman] Watchman recorded cycle 56
+2026-12-23T04:30:17.008Z [watchman] Watchman recorded cycle 57
+2026-12-23T04:32:17.008Z [watchman] Watchman recorded cycle 58
+2026-12-23T04:34:16.998Z [watchman] Watchman recorded cycle 59
+2026-12-23T04:36:17.009Z [watchman] Watchman recorded cycle 60
+2026-12-23T04:38:17.014Z [watchman] Watchman recorded cycle 61
+2026-12-23T04:40:17.005Z [watchman] Watchman recorded cycle 62
+2026-12-23T04:42:17.018Z [watchman] Watchman recorded cycle 63
+2026-12-23T04:44:17.023Z [watchman] Watchman recorded cycle 64
+2026-12-23T04:46:17.003Z [watchman] Watchman recorded cycle 65
+2026-12-23T04:48:17.010Z [watchman] Watchman recorded cycle 66
+2026-12-23T04:50:17.003Z [watchman] Watchman recorded cycle 67
+2026-12-23T04:52:17.018Z [watchman] Watchman recorded cycle 68
+2026-12-23T04:54:17.009Z [watchman] Watchman recorded cycle 69
+2026-12-23T05:05:35.903Z [watchman] Watchman recorded cycle 70
+2026-12-23T05:05:35.941Z [watchman] Watchman recorded cycle 71
+2026-12-23T05:05:35.969Z [watchman] Watchman recorded cycle 72
+2026-12-23T05:05:36.001Z [watchman] Watchman recorded cycle 73
+2026-12-23T05:05:36.034Z [watchman] Watchman recorded cycle 74
+2026-12-23T05:06:16.989Z [watchman] Watchman recorded cycle 75
+2026-12-23T05:08:16.958Z [watchman] Watchman recorded cycle 76
+2026-12-23T05:10:16.997Z [watchman] Watchman recorded cycle 77
+2026-12-23T05:12:17.029Z [watchman] Watchman recorded cycle 78
+2026-12-23T05:14:17.018Z [watchman] Watchman recorded cycle 79
+2026-12-23T05:16:17.008Z [watchman] Watchman recorded cycle 80
+2026-12-23T05:18:17.011Z [watchman] Watchman recorded cycle 81
+2026-12-23T05:20:16.995Z [watchman] Watchman recorded cycle 82
+2026-12-23T05:22:17.013Z [watchman] Watchman recorded cycle 83
+2026-12-23T05:24:17.046Z [watchman] Watchman recorded cycle 84
+2026-12-23T05:26:17.019Z [watchman] Watchman recorded cycle 85
+2026-12-23T05:28:17.013Z [watchman] Watchman recorded cycle 86
+2026-12-23T05:30:17.013Z [watchman] Watchman recorded cycle 87
+2026-12-23T05:32:16.991Z [watchman] Watchman recorded cycle 88
+2026-12-23T05:34:16.998Z [watchman] Watchman recorded cycle 89
+2026-12-23T05:44:43.925Z [watchman] Watchman recorded cycle 90
+2026-12-23T05:44:43.959Z [watchman] Watchman recorded cycle 91
+2026-12-23T05:44:43.983Z [watchman] Watchman recorded cycle 92
+2026-12-23T05:44:44.022Z [watchman] Watchman recorded cycle 93
+2026-12-23T05:44:44.054Z [watchman] Watchman recorded cycle 94
+2026-12-23T05:46:16.964Z [watchman] Watchman recorded cycle 95
+2026-12-23T05:48:16.978Z [watchman] Watchman recorded cycle 96
+2026-12-23T05:50:16.987Z [watchman] Watchman recorded cycle 97
+2026-12-23T05:52:17.003Z [watchman] Watchman recorded cycle 98
+2026-12-23T05:54:17.009Z [watchman] Watchman recorded cycle 99
+2026-12-23T05:56:17.019Z [watchman] Watchman recorded cycle 100
+2026-12-23T05:58:17.026Z [watchman] Watchman recorded cycle 101
+2026-12-23T06:00:16.834Z [watchman] Watchman recorded cycle 102
+2026-12-23T06:02:17.021Z [watchman] Watchman recorded cycle 103
+2026-12-23T06:04:17.014Z [watchman] Watchman recorded cycle 104
+2026-12-23T06:06:16.982Z [watchman] Watchman recorded cycle 105
+2026-12-23T06:08:17.000Z [watchman] Watchman recorded cycle 106
+2026-12-23T06:10:17.017Z [watchman] Watchman recorded cycle 107
+2026-12-23T06:12:16.976Z [watchman] Watchman recorded cycle 108
+2026-12-23T06:14:17.006Z [watchman] Watchman recorded cycle 109
+2026-12-23T06:16:17.007Z [watchman] Watchman recorded cycle 110
+2026-12-23T06:18:17.016Z [watchman] Watchman recorded cycle 111
+2026-12-23T06:20:17.030Z [watchman] Watchman recorded cycle 112
+2026-12-23T06:22:16.994Z [watchman] Watchman recorded cycle 113
+2026-12-23T06:24:17.000Z [watchman] Watchman recorded cycle 114
+2026-12-23T06:28:53.905Z [watchman] Watchman recorded cycle 115
+2026-12-23T06:28:53.940Z [watchman] Watchman recorded cycle 116
+2026-12-23T06:30:16.988Z [watchman] Watchman recorded cycle 117
+2026-12-23T06:32:17.002Z [watchman] Watchman recorded cycle 118
+2026-12-23T06:34:17.016Z [watchman] Watchman recorded cycle 119
+2026-12-23T06:36:51.758Z [watchman] Process interrupted at step watchman; resumed from checkpoint without repeating finished steps
+2026-12-23T06:36:51.832Z [watchman] Started watchman
+2026-12-23T06:38:53.190Z [watchman] Watchman recorded cycle 120
+2026-12-23T06:40:53.239Z [watchman] Watchman recorded cycle 121
+2026-12-23T06:42:53.248Z [watchman] Watchman recorded cycle 122
+2026-12-23T06:44:53.215Z [watchman] Watchman recorded cycle 123
+2026-12-23T06:46:53.222Z [watchman] Watchman recorded cycle 124
+2026-12-23T06:48:53.234Z [watchman] Watchman recorded cycle 125
+2026-12-23T06:50:53.189Z [watchman] Watchman recorded cycle 126
+2026-12-23T06:52:53.226Z [watchman] Watchman recorded cycle 127
+2026-12-23T06:54:53.230Z [watchman] Watchman recorded cycle 128
+2026-12-23T06:56:53.236Z [watchman] Watchman recorded cycle 129
+2026-12-23T06:58:53.231Z [watchman] Watchman recorded cycle 130
+2026-12-23T07:00:53.199Z [watchman] Watchman recorded cycle 131
+2026-12-23T07:02:53.225Z [watchman] Watchman recorded cycle 132
+2026-12-23T07:04:53.220Z [watchman] Watchman recorded cycle 133
+2026-12-23T07:06:53.234Z [watchman] Watchman recorded cycle 134
+2026-12-23T07:08:53.247Z [watchman] Watchman recorded cycle 135
+2026-12-23T07:10:53.236Z [watchman] Watchman recorded cycle 136
+2026-12-23T07:12:53.219Z [watchman] Watchman recorded cycle 137
+2026-12-23T07:14:53.234Z [watchman] Watchman recorded cycle 138
+2026-12-23T07:16:53.226Z [watchman] Watchman recorded cycle 139
+2026-12-23T07:18:53.219Z [watchman] Watchman recorded cycle 140
+2026-12-23T07:20:53.230Z [watchman] Watchman recorded cycle 141
+2026-12-23T07:22:53.228Z [watchman] Watchman recorded cycle 142
+2026-12-23T07:24:53.238Z [watchman] Watchman recorded cycle 143
+2026-12-23T07:26:53.234Z [watchman] Watchman recorded cycle 144
+2026-12-23T07:28:53.235Z [watchman] Watchman recorded cycle 145
+2026-12-23T07:30:53.203Z [watchman] Watchman recorded cycle 146
+2026-12-23T07:32:53.242Z [watchman] Watchman recorded cycle 147
+2026-12-23T07:34:53.225Z [watchman] Watchman recorded cycle 148
+2026-12-23T07:36:53.236Z [watchman] Watchman recorded cycle 149
+2026-12-23T07:38:53.214Z [watchman] Watchman recorded cycle 150
+2026-12-23T07:40:53.236Z [watchman] Watchman recorded cycle 151
+2026-12-23T07:42:53.234Z [watchman] Watchman recorded cycle 152
+2026-12-23T07:44:53.256Z [watchman] Watchman recorded cycle 153
+2026-12-23T07:46:53.229Z [watchman] Watchman recorded cycle 154
+2026-12-23T07:48:53.244Z [watchman] Watchman recorded cycle 155
+2026-12-23T07:50:53.229Z [watchman] Watchman recorded cycle 156
+2026-12-23T07:52:53.223Z [watchman] Watchman recorded cycle 157
+2026-12-23T07:54:53.220Z [watchman] Watchman recorded cycle 158
+2026-12-23T07:56:53.230Z [watchman] Watchman recorded cycle 159
+2026-12-23T07:58:53.232Z [watchman] Watchman recorded cycle 160
+2026-12-23T08:00:53.199Z [watchman] Watchman recorded cycle 161
+2026-12-23T08:02:53.239Z [watchman] Watchman recorded cycle 162
+2026-12-23T08:04:53.219Z [watchman] Watchman recorded cycle 163
+2026-12-23T08:06:53.242Z [watchman] Watchman recorded cycle 164
+2026-12-23T08:08:53.232Z [watchman] Watchman recorded cycle 165
+2026-12-23T08:10:53.222Z [watchman] Watchman recorded cycle 166
+2026-12-23T08:12:53.215Z [watchman] Watchman recorded cycle 167
+2026-12-23T08:14:53.234Z [watchman] Watchman recorded cycle 168
+2026-12-23T08:16:53.226Z [watchman] Watchman recorded cycle 169
+2026-12-23T08:18:53.233Z [watchman] Watchman recorded cycle 170
+2026-12-23T08:20:53.232Z [watchman] Watchman recorded cycle 171
+2026-12-23T08:22:53.225Z [watchman] Watchman recorded cycle 172
+2026-12-23T08:24:53.221Z [watchman] Watchman recorded cycle 173
+2026-12-23T08:26:53.236Z [watchman] Watchman recorded cycle 174
+2026-12-23T08:28:53.223Z [watchman] Watchman recorded cycle 175
+2026-12-23T08:30:53.239Z [watchman] Watchman recorded cycle 176
+2026-12-23T08:32:53.237Z [watchman] Watchman recorded cycle 177
+2026-12-23T08:34:53.234Z [watchman] Watchman recorded cycle 178
+2026-12-23T08:36:53.397Z [watchman] Watchman recorded cycle 179
+2026-12-23T08:38:53.221Z [watchman] Watchman recorded cycle 180
+2026-12-23T08:40:53.206Z [watchman] Watchman recorded cycle 181
+2026-12-23T08:42:53.213Z [watchman] Watchman recorded cycle 182
+2026-12-23T08:44:53.227Z [watchman] Watchman recorded cycle 183
+2026-12-23T08:46:53.240Z [watchman] Watchman recorded cycle 184
+2026-12-23T08:48:53.237Z [watchman] Watchman recorded cycle 185
+2026-12-23T08:50:53.232Z [watchman] Watchman recorded cycle 186
+2026-12-23T08:52:53.221Z [watchman] Watchman recorded cycle 187
+2026-12-23T08:55:03.174Z [watchman] Process interrupted at step watchman; resumed from checkpoint without repeating finished steps
+2026-12-23T08:55:03.255Z [watchman] Started watchman
+2026-12-23T08:55:03.259Z [watchman] Mixed traffic: suspicious
+2026-12-23T08:55:03.268Z [watchman] Superstep 1 · after_superstep · input, watchman
+2026-12-23T08:55:03.275Z [coroner] Started coroner
+2026-12-23T08:55:05.646Z [coroner] /invoices/create · confirmed_leak · Idempotency cache retains full invoice payloads · recalled 3 Omega episodes
+2026-12-23T08:55:07.625Z [coroner] /streams/events · confirmed_leak · Disconnected event streams retain invoice listeners · recalled 3 Omega episodes
+2026-12-23T08:55:09.615Z [coroner] /webhooks/dispatch · confirmed_leak · Retry heartbeats outlive acknowledged webhooks · recalled 3 Omega episodes
+2026-12-23T08:55:11.581Z [coroner] /reports/export · confirmed_leak · Export worker retains external delivery buffers · recalled 3 Omega episodes
+2026-12-23T08:55:11.591Z [coroner] Superstep 2 · after_superstep · input, watchman, coroner
+2026-12-23T08:55:11.600Z [surgeon] Started surgeon
+2026-12-23T08:56:52.831Z [surgeon] invoices · 00ff6b84696a765a30b8115a1260fbd8d1e2f480
+2026-12-23T08:59:14.994Z [surgeon] streams · c4008eaede78bc2180f9ded15028bf2fd4a5c832
+2026-12-23T09:01:32.146Z [surgeon] webhooks · f079c3a46785f9a595c32ec6c00715c820b6c633
+2026-12-23T09:01:33.660Z [surgeon] export · Export buffer worker requires streaming architecture redesign beyond safe overnight diff policy; escalated for human review.
+2026-12-23T09:01:33.667Z [surgeon] Superstep 3 · after_superstep · input, watchman, coroner, surgeon
+2026-12-23T09:01:33.676Z [gatekeeper] Started gatekeeper
+2026-12-23T09:01:39.869Z [gatekeeper] OK · N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues
+2026-12-23T09:01:56.267Z [gatekeeper] invoices · 7 confirmation samples · 04942e994e5f7ae8f74bc847bb3cb91004f6ad3ae041072cde638bf79391bbed
+2026-12-23T09:02:12.061Z [gatekeeper] streams · 7 confirmation samples · 55adb78b57ecebd5d1fc32749f0af7daea729b343cf15699de527b59cccbd4bd
+2026-12-23T09:02:27.958Z [gatekeeper] webhooks · 7 confirmation samples · 1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142
+2026-12-23T09:02:27.966Z [gatekeeper] Superstep 4 · after_superstep · input, watchman, coroner, surgeon, gatekeeper
+2026-12-23T09:02:27.975Z [reporter] Started reporter
+2026-12-23T09:02:28.025Z [reporter] Superstep 5 · after_superstep · input, watchman, coroner, surgeon, gatekeeper, reporter
+2026-12-23T09:02:28.036Z [shift] Superstep 6 · after_superstep · input, watchman, coroner, surgeon, gatekeeper, reporter, final
+2026-12-23T09:02:28.046Z [shift] Superstep 6 · finished · input, watchman, coroner, surgeon, gatekeeper, reporter, final

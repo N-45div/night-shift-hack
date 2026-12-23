@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_eb7989e6f2edfe38",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "final_text": "Fixed `/invoices/create` by caching only invoice results instead of full request payloads. Retries still return the original invoice.\n\n- Only `src/invoices.mjs` changed (+2/−2).\n- Existing tests passed.\n- No commit created.",
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 7,
+    "successes": 6,
+    "errors": 1,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai_codex",
+        "provider_profile": "chatgpt",
+        "model": "gpt-6.3-astra",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 8000000,
+        "reference_output_usd_micros_per_mtok": 40000000,
+        "usd_origin": "local_estimate",
+        "billing": "subscription",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai_codex:gpt-6.3-astra"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 56503,
+      "output_tokens": 570,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 44128,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 139449,
+      "subscription_covered_usd_micros": 139449,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.3-astra",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797968428
+            },
+            "provider_fetched_at": 1797967187,
+            "rates": {
+              "input": 8000000,
+              "output": 40000000,
+              "cache_read": 400000,
+              "cache_write": 10000000,
+              "cache_write_1h": null,
+              "context_overflow": [
+                {
+                  "over_tokens": 272000,
+                  "input_usd_micros_per_mtok": 16000000,
+                  "output_usd_micros_per_mtok": 60000000,
+                  "cache_read_usd_micros_per_mtok": 800000,
+                  "cache_write_usd_micros_per_mtok": 20000000,
+                  "cache_write_1h_usd_micros_per_mtok": null
+                }
+              ]
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "context_overflow": "models_dev",
+              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.input": "models_dev",
+              "context_overflow.272000.output": "models_dev",
+              "context_overflow.272000.threshold": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "provider": {
+                "provider": "openai_codex",
+                "model": "gpt-6.3-astra"
+              },
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-6.3-astra"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-6.3-astra"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": true
+          }
+        }
+      ],
+      "priced_provider_calls": 5,
+      "provider_request_attempts": 5,
+      "provider_tool_items_raw": 12,
+      "provider_tool_calls_effective": 6,
+      "provider_tool_aliases_reconciled": 6,
+      "provider_requests": [
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9649,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 115,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 10024,
+          "gate_input_tokens": 8259,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 36852,
+          "actual_context_utilization_millionths": 35897,
+          "estimated_usd_micros": 81792,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 11005,
+          "cached_input_tokens": 9646,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 128,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 11043,
+          "gate_input_tokens": 10945,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 40599,
+          "actual_context_utilization_millionths": 40930,
+          "estimated_usd_micros": 19850,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 11397,
+          "cached_input_tokens": 11002,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 143,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 11439,
+          "gate_input_tokens": 11400,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 42055,
+          "actual_context_utilization_millionths": 42426,
+          "estimated_usd_micros": 13280,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 4,
+          "provider_tool_calls_effective": 2,
+          "provider_tool_aliases_reconciled": 2
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 12089,
+          "cached_input_tokens": 11394,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 128,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 12177,
+          "gate_input_tokens": 12067,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 44768,
+          "actual_context_utilization_millionths": 44915,
+          "estimated_usd_micros": 15237,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 4,
+          "provider_tool_calls_effective": 2,
+          "provider_tool_aliases_reconciled": 2
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 5,
+          "logical_request_sequence": 5,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 12363,
+          "cached_input_tokens": 12086,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 56,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 12460,
+          "gate_input_tokens": 12322,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 45808,
+          "actual_context_utilization_millionths": 45658,
+          "estimated_usd_micros": 9290,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    },
+    "session": {
+      "input_tokens": 56503,
+      "output_tokens": 570,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 44128,
+      "cache_write_input_tokens": 0,
+      "estimated_usd_micros": 139449,
+      "subscription_covered_usd_micros": 139449,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.3-astra",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797968428
+            },
+            "provider_fetched_at": 1797967187,
+            "rates": {
+              "input": 8000000,
+              "output": 40000000,
+              "cache_read": 400000,
+              "cache_write": 10000000,
+              "cache_write_1h": null,
+              "context_overflow": [
+                {
+                  "over_tokens": 272000,
+                  "input_usd_micros_per_mtok": 16000000,
+                  "output_usd_micros_per_mtok": 60000000,
+                  "cache_read_usd_micros_per_mtok": 800000,
+                  "cache_write_usd_micros_per_mtok": 20000000,
+                  "cache_write_1h_usd_micros_per_mtok": null
+                }
+              ]
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "context_overflow": "models_dev",
+              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.input": "models_dev",
+              "context_overflow.272000.output": "models_dev",
+              "context_overflow.272000.threshold": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "provider": {
+                "provider": "openai_codex",
+                "model": "gpt-6.3-astra"
+              },
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-6.3-astra"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-6.3-astra"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": true
+          }
+        }
+      ],
+      "priced_provider_calls": 5,
+      "provider_request_attempts": 5,
+      "provider_tool_items_raw": 12,
+      "provider_tool_calls_effective": 6,
+      "provider_tool_aliases_reconciled": 6,
+      "provider_requests": [
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 9649,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 115,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 10024,
+          "gate_input_tokens": 8259,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 36852,
+          "actual_context_utilization_millionths": 35897,
+          "estimated_usd_micros": 81792,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 11005,
+          "cached_input_tokens": 9646,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 128,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 11043,
+          "gate_input_tokens": 10945,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 40599,
+          "actual_context_utilization_millionths": 40930,
+          "estimated_usd_micros": 19850,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 11397,
+          "cached_input_tokens": 11002,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 143,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 11439,
+          "gate_input_tokens": 11400,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 42055,
+          "actual_context_utilization_millionths": 42426,
+          "estimated_usd_micros": 13280,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 4,
+          "provider_tool_calls_effective": 2,
+          "provider_tool_aliases_reconciled": 2
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 12089,
+          "cached_input_tokens": 11394,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 128,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 12177,
+          "gate_input_tokens": 12067,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 44768,
+          "actual_context_utilization_millionths": 44915,
+          "estimated_usd_micros": 15237,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 4,
+          "provider_tool_calls_effective": 2,
+          "provider_tool_aliases_reconciled": 2
+        },
+        {
+          "process_scope_id": "01bb377fbdd8486cd5d4c9ed93bf2b99",
+          "sequence": 5,
+          "logical_request_sequence": 5,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_codex",
+          "provider_profile": "chatgpt",
+          "requested_model": "gpt-6.3-astra",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6.3-astra",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 12363,
+          "cached_input_tokens": 12086,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 56,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 12460,
+          "gate_input_tokens": 12322,
+          "raw_context_window_tokens": 272000,
+          "effective_input_window_tokens": 246400,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 0,
+          "estimated_context_utilization_millionths": 45808,
+          "actual_context_utilization_millionths": 45658,
+          "estimated_usd_micros": 9290,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": true,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    }
+  },
+  "provider": "openai_codex",
+  "configured_model": "gpt-6.3-astra",
+  "effective_model": "gpt-6.3-astra",
+  "memory_extraction_route": {
+    "provider": "openai_codex",
+    "model": "gpt-6-luna"
+  },
+  "model_steps": 5,
+  "sandbox_degraded": false,
+  "approval_bypass": false
+}

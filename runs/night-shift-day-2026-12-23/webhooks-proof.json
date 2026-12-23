@@ -1,0 +1,65 @@
+{
+  "protocol": "omega-evidence-proof/v0",
+  "status": "passed",
+  "generatedAt": "2026-12-23T09:02:27.913Z",
+  "surface": "slowbleed-gatekeeper",
+  "subject": {
+    "kind": "patch",
+    "id": "slowbleed/fix-webhooks-night-shift-day-2026-12-23",
+    "ref": "f079c3a46785f9a595c32ec6c00715c820b6c633"
+  },
+  "checks": [
+    {
+      "id": "unit-tests",
+      "status": "passed",
+      "assertions": [
+        "node --test --test-reporter=tap server.test.mjs passed"
+      ]
+    },
+    {
+      "id": "confirmation",
+      "status": "passed",
+      "assertions": [
+        "handles classified healthy on 7 samples"
+      ]
+    },
+    {
+      "id": "regression-test-factory",
+      "status": "passed",
+      "assertions": [
+        "generated-tests/webhooks.leak.test.mjs failed on main and passed on slowbleed/fix-webhooks-night-shift-day-2026-12-23"
+      ]
+    },
+    {
+      "id": "sonar-project",
+      "status": "passed",
+      "assertions": [
+        "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+      ]
+    }
+  ],
+  "evidenceRefs": {
+    "before": [
+      "webhooks-reproducer.json"
+    ],
+    "tests": [
+      "webhooks-tests.json"
+    ],
+    "after": [
+      "webhooks-confirmation.json"
+    ]
+  },
+  "metrics": {
+    "signal": "handles",
+    "before": 181403.01415866832,
+    "after": 0
+  },
+  "metadata": {
+    "scope": "local branch",
+    "sonar": "N-45div_night-shift-hack · Quality gate OK · 0 unresolved issues"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "1a52f6cbef82c2017b5551669f57980e329e06b79dbf98728a79f9eb90c9a142"
+  }
+}

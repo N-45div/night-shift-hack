@@ -1,0 +1,121 @@
+{
+  "id": "memb_265eb78d9b159323c0df9f688cd0529f1f9658e445470b6df857230574ca5279",
+  "fingerprint": "265eb78d9b159323c0df9f688cd0529f1f9658e445470b6df857230574ca5279",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-23T08:55:11.569Z",
+  "snapshot": {
+    "id": "memv_6783614e",
+    "fingerprint": "6783614e",
+    "generatedAt": "2026-12-23T08:55:11.569Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_df5a8fdf-7353-4f25-a634-9c88a646aeba",
+        "updatedAt": "2026-12-23T08:55:11.569Z",
+        "fingerprint": "6da2a389",
+        "metadata": {
+          "scope": "global",
+          "kind": "episodic",
+          "tags": [
+            "slowbleed",
+            "night-shift-day-2026-12-23",
+            "export"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_c90c4d61-535a-4f52-a4ba-b57d7f75df1f",
+    "stats": {
+      "records": 1,
+      "blocks": 0,
+      "operations": 1
+    }
+  },
+  "records": [
+    {
+      "scope": "global",
+      "kind": "episodic",
+      "importance": 0.9,
+      "tags": [
+        "slowbleed",
+        "night-shift-day-2026-12-23",
+        "export"
+      ],
+      "content": "/reports/export Export worker retains external delivery buffers (confirmed_leak)",
+      "metadata": {
+        "shift": "night-shift-day-2026-12-23",
+        "slope": 34399.6750909062,
+        "rSquared": 0.9995922419853775,
+        "signal": "external"
+      },
+      "id": "mem_df5a8fdf-7353-4f25-a634-9c88a646aeba",
+      "createdAt": "2026-12-23T08:55:11.569Z",
+      "updatedAt": "2026-12-23T08:55:11.569Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_c90c4d61-535a-4f52-a4ba-b57d7f75df1f",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T08:55:11.569Z",
+      "memoryId": "mem_df5a8fdf-7353-4f25-a634-9c88a646aeba",
+      "after": {
+        "id": "mem_df5a8fdf-7353-4f25-a634-9c88a646aeba",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "/reports/export Export worker retains external delivery buffers (confirmed_leak)",
+        "tags": [
+          "slowbleed",
+          "night-shift-day-2026-12-23",
+          "export"
+        ],
+        "importance": 0.9,
+        "createdAt": "2026-12-23T08:55:11.569Z",
+        "updatedAt": "2026-12-23T08:55:11.569Z",
+        "metadata": {
+          "shift": "night-shift-day-2026-12-23",
+          "slope": 34399.6750909062,
+          "rSquared": 0.9995922419853775,
+          "signal": "external"
+        }
+      }
+    },
+    {
+      "id": "memop_4e6dfd33-9dbc-4b64-add2-b3fd48cd42cb",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T08:55:11.569Z",
+      "after": {
+        "id": "memv_6783614e",
+        "fingerprint": "6783614e",
+        "generatedAt": "2026-12-23T08:55:11.569Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_df5a8fdf-7353-4f25-a634-9c88a646aeba",
+            "updatedAt": "2026-12-23T08:55:11.569Z",
+            "fingerprint": "6da2a389",
+            "metadata": {
+              "scope": "global",
+              "kind": "episodic",
+              "tags": [
+                "slowbleed",
+                "night-shift-day-2026-12-23",
+                "export"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_c90c4d61-535a-4f52-a4ba-b57d7f75df1f",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    }
+  ]
+}

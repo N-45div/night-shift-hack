@@ -1,0 +1,112 @@
+{
+  "check": {
+    "route": "/reports/export",
+    "signal": "external",
+    "warmup": 4,
+    "bursts": 6,
+    "requests": 5,
+    "minGrowth": 0.75
+  },
+  "samples": [
+    {
+      "cycle": 0,
+      "timestamp": 1798016110917,
+      "requests": 4,
+      "pid": 20228,
+      "heapUsedMB": 7.329521179199219,
+      "externalMB": 4.771330833435059,
+      "listeners": 0,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 1,
+      "timestamp": 1798016111015,
+      "requests": 9,
+      "pid": 20228,
+      "heapUsedMB": 7.509407043457031,
+      "externalMB": 5.708834648132324,
+      "listeners": 0,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 2,
+      "timestamp": 1798016111115,
+      "requests": 14,
+      "pid": 20228,
+      "heapUsedMB": 7.529182434082031,
+      "externalMB": 6.646334648132324,
+      "listeners": 0,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 3,
+      "timestamp": 1798016111214,
+      "requests": 19,
+      "pid": 20228,
+      "heapUsedMB": 7.5307159423828125,
+      "externalMB": 7.583834648132324,
+      "listeners": 0,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 4,
+      "timestamp": 1798016111319,
+      "requests": 24,
+      "pid": 20228,
+      "heapUsedMB": 7.5393218994140625,
+      "externalMB": 8.521334648132324,
+      "listeners": 0,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 5,
+      "timestamp": 1798016111410,
+      "requests": 29,
+      "pid": 20228,
+      "heapUsedMB": 7.542144775390625,
+      "externalMB": 9.458834648132324,
+      "listeners": 0,
+      "activeHandles": 5
+    },
+    {
+      "cycle": 6,
+      "timestamp": 1798016111501,
+      "requests": 34,
+      "pid": 20228,
+      "heapUsedMB": 7.54327392578125,
+      "externalMB": 10.396334648132324,
+      "listeners": 0,
+      "activeHandles": 5
+    }
+  ],
+  "limits": {
+    "minRSquared": 0.8,
+    "mbPerHour": 4623.287671232877,
+    "handlesPerHour": 4623.287671232877
+  },
+  "before": {
+    "heap": {
+      "slope": 944.7639071875091,
+      "intercept": 7.425686154890983,
+      "rSquared": 0.5145273794853314
+    },
+    "handles": {
+      "slope": 0,
+      "intercept": 5,
+      "rSquared": 0
+    },
+    "mbPerHour": 944.7639071875091,
+    "handlesPerHour": 0,
+    "listeners": {
+      "slope": 0,
+      "intercept": 0,
+      "rSquared": 0
+    },
+    "external": {
+      "slope": 34399.6750909062,
+      "intercept": 4.755416373478839,
+      "rSquared": 0.9995922419853775
+    }
+  },
+  "classification": "confirmed_leak"
+}
