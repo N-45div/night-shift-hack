@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { probe, probeLimits } from "./bisector.js";
 import { escalate, verifyPatch } from "./surgeon.js";
 import { runUnitTests } from "./target-repo.js";
+import { manufactureRegressionTest } from "./test-factory.js";
 import { classifyLeak, readJson, regress, writeJsonAtomic } from "./telemetry.js";
 import type { LeakFinding, PatchAttempt, SlowBleedConfig, SonarGateResult, TelemetrySample } from "./types.js";
 
@@ -102,6 +103,13 @@ async function localChecks(config: SlowBleedConfig, finding: LeakFinding, patch:
   if (result !== "healthy") throw new Error(`Confirmation failed: ${key} is ${result} (${patch.after[key].slope}/hr)`);
   verifyPatch(config, patch);
   checks.push({ id: "confirmation", status: "passed", assertions: [`${key} classified healthy on ${samples.length} samples`] });
+  const generated = manufactureRegressionTest(config, finding, patch);
+  patch.generatedTest = generated;
+  if (!generated.redOnMain || !generated.greenOnBranch) {
+    throw new Error(`Regression test factory check failed (redOnMain=${generated.redOnMain}, greenOnBranch=${generated.greenOnBranch})`);
+  }
+  checks.push({ id: "regression-test-factory", status: "passed",
+    assertions: [`${generated.file} failed on main and passed on ${patch.branch}`] });
   return samples;
 }
 
