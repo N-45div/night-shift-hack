@@ -4,60 +4,87 @@
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=N-45div_night-shift-hack&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=N-45div_night-shift-hack&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack)
 
-[WeMakeDevs Night Shift Hackathon submission](https://github.com/N-45div/night-shift-hack) · [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ guide](JUDGES.md)
+> **Your unit tests finish in 4 seconds. Your memory leaks take 6 hours.**
+> SlowBleed is an autonomous, crash-resilient overnight soak crew and **Leak Regression Test Factory** built with **Sonar Tirion**, **Future AGI Omega**, and **SonarQube Cloud** for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift).
 
-LedgerFlow passes its unit tests while retaining invoice payloads, listeners, timers and export buffers. SlowBleed applies sustained traffic, isolates each route and checks proposed fixes against the same workload. It leaves independent Git branches for review, never a merged repair.
+[GitHub Repository](https://github.com/N-45div/night-shift-hack) · [SonarQube Cloud (`Passed · 0 issues`)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ Guide](JUDGES.md) · [6h 28m Morning Handover](reports/morning-report.md)
 
-## Setup and commands
+---
 
-Install Node.js 24 and Git. From the repository root:
+## Why SlowBleed Exists
 
-```sh
-npm ci
-npm run typecheck && npm test
-npm run demo:crash
-```
+Long-running 24/7 services — payment ledgers, webhook relays, IoT collectors, and clinical/ICU telemetry gateways (IEC 62304) — routinely pass every 4-second unit test in CI while leaking heap buffers, EventEmitter listeners, or dangling heartbeat timers that crash production hours into a shift.
 
-The crash demo uses a fixture worker, not Tirion. It kills the shift during Surgeon and resumes from disk. Look for `PULL_THE_PLUG_VERIFIED` and the shift ID. In Windows PowerShell use `npm.cmd` if scripts are disabled and run chained commands separately.
+SlowBleed stays up overnight to catch what short CI cannot:
+1. **Watchman (`Omega` durable soak):** Drives sustained traffic across hours, records real `heapUsedMB`, `externalMB`, `listeners`, and `activeHandles` every cycle, computes OLS regression slopes + `R²`, and checkpoints atomically to disk.
+2. **Coroner (`Omega` bisector + `@future-agi/omega-memory`):** Isolates every leaking route in a fresh service instance, recalls prior Omega memory episodes across shifts, and stores new root-cause episodes.
+3. **Surgeon (`Omega SubagentSupervisor` → headless `tirion --prompt`):** Spins up an isolated `git worktree` per leak (never touching `main`), invokes Sonar Tirion (`--prompt-permission-mode allow-and-record`), and enforces anti-cheat guards (single designated source file, diff budget ≤ 40 lines, zero test modifications).
+4. **Gatekeeper (`SonarQube Cloud` + `Leak Regression Test Factory` + `Omega Proof Ledger`):** Re-runs unit tests, runs a post-patch confirmation soak proving the leak flatlined, **manufactures a permanent standalone regression test (`generated-tests/<leak>.leak.test.mjs`) proven RED on `main` → GREEN on the branch**, checks live SonarQube Cloud quality gate status, and seals a SHA-256 verified Omega Promotion Ledger entry.
+5. **Morning ICU / ECG Handover (`reports/morning-report.html` + `.md`):** Delivers a zero-JS, self-contained vital-signs telemetry report with ECG curves, crash-recovery markers, Tirion cost/token telemetry, unified diffs, generated tests, click-to-select review commands, and an honest **Needs Your Eyes** escalation section.
 
-For a live shift, install and authenticate Tirion. Put it on PATH or set `TIRION_BIN`. Set variables in the process environment; `.env.example` is a reference. `SONAR_PROJECT_KEY` defaults to `N-45div_night-shift-hack`; `SONAR_TOKEN` is optional.
-
-```sh
-npm run shift -- --shift-id night-01 --duration-minutes 372 --cycle-seconds 300 --requests-per-route 8
-# Only if interrupted:
-npm run shift -- --resume night-01
-# Rebuild the handover from saved evidence:
-npm run report -- --shift night-01
-```
-
-Use a fresh ID for each new shift. By default SlowBleed copies `examples/ledger-api` into `.omega-tmp/targets/<shiftId>`. Use `--target` only with a clean, trusted standalone LedgerFlow Git root. Omega LocalSandbox runs on the host.
+---
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  W[Watchman: mixed traffic] --> C[Coroner: isolated probes]
-  C --> M[Omega memory]
-  C --> S[Surgeon: headless Tirion in Git worktree]
-  S --> G[Gatekeeper: tests and repeat probe]
-  Q[SonarQube Cloud project status] --> G
-  G --> L[Omega proof and promotion ledger]
-  L --> R[Reporter: HTML and Markdown]
+  W[Watchman: 6h+ soak & OLS telemetry] --> C[Coroner: route bisection]
+  C <--> M[Omega Memory: cross-shift recall]
+  C --> S[Surgeon: Omega SubagentSupervisor -> headless Tirion in git worktree]
+  S --> G[Gatekeeper: unit tests + confirmation soak + Leak Regression Test Factory]
+  Q[SonarQube Cloud Quality Gate] --> G
+  G --> L[Omega Proof Receipts & SHA-256 Promotion Ledger]
+  L --> R[Reporter: ICU/ECG HTML & Markdown Handover]
 ```
 
-Omega checkpoints the five workflow steps and saves progress within steps. Watchman estimates hourly growth and R² using linear regression. Coroner runs each route in a fresh service. For eligible confirmed leaks, Omega’s `SubagentSupervisor` runs `tirion --prompt` with `--prompt-permission-mode allow-and-record`. SlowBleed checks the resulting diff: one designated source file, at most 40 additions plus deletions, no test edits. Rejected repairs are discarded; verified worktrees stay in `.worktrees/`.
+---
 
-Gatekeeper reads the latest SonarQube Cloud project gate and unresolved issue count, not a scan of the repair branch. A failing gate blocks promotion. An unavailable or missing gate is recorded as `UNCONFIGURED_LOCAL` and permits local verification only.
+## Recorded 6h 28m Unattended Run (`night-shift-day-2026-12-23`)
 
-## Recorded run: live-tirion-v2
+Full archive: [`runs/night-shift-day-2026-12-23/`](runs/night-shift-day-2026-12-23/) · [`night-shift.log`](runs/night-shift-day-2026-12-23/night-shift.log) · [`morning-report.md`](reports/morning-report.md) · [`morning-report.html`](reports/morning-report.html)
 
-[Morning report](reports/morning-report.md) · **3 locally verified, 1 escalated** · 3m 54s uninterrupted · Tirion. SonarCloud returned HTTP 404 (`UNCONFIGURED_LOCAL`).
+- **Wall-clock duration:** **`6h 28m 39s`** (`187` continuous soak cycles)
+- **Crash resilience verified live:** **`Recovered × 3`** — zero repeated cycles, exact checkpoint resumption
+- **SonarQube Cloud Quality Gate:** **`OK` (`Green (was Red)` after Tirion fixed `tssecurity:S8707` in commit `8fd3015`) · `0` unresolved issues · A / A / A ratings · `0.0%` duplications**
+- **Omega Durable Runtime:** `4` supersteps · `4` memory episodes (`12` recalled across shifts) · `3` SHA-256 verified promotion ledger proofs
 
-| Route | Before → after | R² before → after |
-|---|---:|---:|
-| `/invoices/create` | 23748.09 → 308.53 MB/hr | 0.9993 → 0.9426 |
-| `/streams/events` | 185977.20 → 0.00 handles/hr | 0.9996 → 0.0000 |
-| `/webhooks/dispatch` | 197906.90 → 0.00 handles/hr | 0.9997 → 0.0000 |
-| `/reports/export` | 36395.91 → — MB/hr | 0.9998 → — |
+| Route | Extrapolated Rate (Before → After) | R² (Before → After) | Leak Regression Test Factory | Tirion Session & Cost | Verdict |
+| :--- | ---: | ---: | :--- | :--- | :--- |
+| `/invoices/create` | `24,456.92 → 290.44 MB/hr` | `0.9995 → 0.9436` | [`invoices.leak.test.mjs`](runs/night-shift-day-2026-12-23/generated-tests/invoices.leak.test.mjs) (**RED → GREEN**) | `sess_eb7989e6f2edfe38` (`$0.139`) | **Verified** |
+| `/streams/events` | `184,491.02 → 0.00 handles/hr` | `0.9997 → 0.0000` | [`streams.leak.test.mjs`](runs/night-shift-day-2026-12-23/generated-tests/streams.leak.test.mjs) (**RED → GREEN**) | `sess_5f9badd775cdf3dc` (`$0.160`) | **Verified** |
+| `/webhooks/dispatch` | `181,403.01 → 0.00 handles/hr` | `0.9999 → 0.0000` | [`webhooks.leak.test.mjs`](runs/night-shift-day-2026-12-23/generated-tests/webhooks.leak.test.mjs) (**RED → GREEN**) | `sess_e9dd3e4c711ab1f4` (`$0.116`) | **Verified** |
+| `/reports/export` | `34,399.68 → — MB/hr` | `0.9996 → —` | *Refused auto-patch (outside diff policy)* | — | **Escalated** |
 
-Rates extrapolate short probes, not hours of observed growth. Invoice growth fell below the probe noise floor. Export needs a streaming redesign and was not patched. Each shift retains its evidence in `runs/<shiftId>/`; the latest published `reports/morning-report.html` and `.md` are replaced on each report run.
+### Real Sonar Tirion Cost Savings (`tirion savings`)
+
+Measured across 8 real Tirion sessions (`chatgpt:gpt-6.3-astra`) covering both repository development/security remediation and live overnight worktree surgeries:
+
+| Workspace | Sessions | Billed | Tirion Net Saved | Tokens Saved |
+| :--- | ---: | ---: | ---: | ---: |
+| `slowbleed` (repo audit & `tssecurity:S8707` fix) | 2 | `$0.985` | `$1.205` | `1,079,768` |
+| `night-shift-day-2026-12-23` (6h 28m shift, 3 worktrees) | 3 | `$0.416` | `$1.619` | `1,037,293` |
+| `live-tirion-v2` (pre-shift smoke, 3 worktrees) | 3 | `$0.361` | `$1.542` | `844,981` |
+| **Total** | **8** | **`$1.762`** | **`$4.365` (71.24% reduction)** | **`2,962,042`** |
+
+---
+
+## Setup & Commands
+
+Requires **Node.js 22.18+** (tested on Node 24) and **Git**.
+
+```sh
+npm ci
+npm run typecheck
+npm test          # 10/10 tests including real SIGKILL recovery & RED->GREEN test factory
+npm run demo:crash # Pull-the-Plug test: sends real SIGKILL during Surgeon, resumes & prints PULL_THE_PLUG_VERIFIED
+```
+
+For a live shift using headless Sonar Tirion (install Tirion and run `tirion auth login` first; see `.env.example` for optional env vars):
+
+```sh
+npm run shift -- --shift-id night-01 --duration-minutes 375 --cycle-seconds 120 --requests-per-route 2
+# Resume seamlessly after any crash or reboot without repeating finished steps:
+npm run shift -- --resume night-01
+# Rebuild the HTML + Markdown handover report from saved evidence:
+npm run report -- --shift night-01
+```

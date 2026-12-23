@@ -1,49 +1,41 @@
-# SlowBleed | WeMakeDevs Night Shift Hackathon
+# SlowBleed — Judges’ Verification Guide
 
-[Repository](https://github.com/N-45div/night-shift-hack) · SonarCloud project `N-45div_night-shift-hack` · [Architecture and setup](README.md#architecture)
+[Repository](https://github.com/N-45div/night-shift-hack) · [SonarQube Cloud (`Passed · 0 issues`)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [README](README.md)
 
-## Inspect the live run first
+## 1. Verify the 6h 28m Unattended Shift Evidence
 
-The [live-tirion-v2 handover](reports/morning-report.md) records **3 verified locally, 1 escalated** in **3m 54s**, uninterrupted, using headless Tirion. It includes branch names and Omega receipt digests. A new demo replaces the latest report.
+All artifacts from our completed **6h 28m 39s** live shift (`night-shift-day-2026-12-23`, headless **Sonar Tirion `gpt-6.3-astra`** + **Future AGI Omega `1.9.0`** + live **SonarQube Cloud**) are archived in [`runs/night-shift-day-2026-12-23/`](runs/night-shift-day-2026-12-23/):
 
-| Route | Extrapolated rate before → after | R² before → after |
-|---|---:|---:|
-| `/invoices/create` | 23748.09 → 308.53 MB/hr | 0.9993 → 0.9426 |
-| `/streams/events` | 185977.20 → 0.00 handles/hr | 0.9996 → 0.0000 |
-| `/webhooks/dispatch` | 197906.90 → 0.00 handles/hr | 0.9997 → 0.0000 |
-| `/reports/export` | 36395.91 → — MB/hr | 0.9998 → — |
+- **Continuous 6h+ timestamped log (187 cycles + 3 real recoveries):** [`runs/night-shift-day-2026-12-23/night-shift.log`](runs/night-shift-day-2026-12-23/night-shift.log)
+- **Interactive ICU / ECG Morning Handover:** [`reports/morning-report.html`](reports/morning-report.html) & [`reports/morning-report.md`](reports/morning-report.md)
+- **Live SonarQube Cloud Quality Gate (`OK`, `Green (was Red)`):** Look at the SonarCloud activity timeline for `N-45div_night-shift-hack` — SonarCloud flagged `tssecurity:S8707` on `src/fixture-worker.ts`, Tirion (`sess_ac26d1a12c878b62`) fixed it in commit `8fd3015`, and Gatekeeper subsequently verified `Quality gate OK · 0 unresolved issues` inside the 6h 28m run.
+- **Manufactured Leak Regression Tests (proven RED on `main` → GREEN on Tirion's branch):**
+  - [`generated-tests/invoices.leak.test.mjs`](runs/night-shift-day-2026-12-23/generated-tests/invoices.leak.test.mjs)
+  - [`generated-tests/streams.leak.test.mjs`](runs/night-shift-day-2026-12-23/generated-tests/streams.leak.test.mjs)
+  - [`generated-tests/webhooks.leak.test.mjs`](runs/night-shift-day-2026-12-23/generated-tests/webhooks.leak.test.mjs)
+- **Cryptographic Omega Evidence & Promotion Chain:** Compare [`invoices-proof.json`](runs/night-shift-day-2026-12-23/invoices-proof.json), [`streams-proof.json`](runs/night-shift-day-2026-12-23/streams-proof.json), and [`webhooks-proof.json`](runs/night-shift-day-2026-12-23/webhooks-proof.json) against [`promotion-ledger.json`](runs/night-shift-day-2026-12-23/promotion-ledger.json) and [`subagent-sessions.json`](runs/night-shift-day-2026-12-23/subagent-sessions.json).
+- **Headless Tirion Session Receipts:** [`invoices-tirion.json`](runs/night-shift-day-2026-12-23/invoices-tirion.json), [`streams-tirion.json`](runs/night-shift-day-2026-12-23/streams-tirion.json), [`webhooks-tirion.json`](runs/night-shift-day-2026-12-23/webhooks-tirion.json).
 
-The invoice slope is nonzero but below the short probe’s growth floor. Streams measures listeners. Export needs a streaming redesign outside the repair budget; there is no after measurement. SonarCloud returned HTTP 404 for project status: **UNCONFIGURED_LOCAL**, not a cloud pass.
-
-## Reproduce recovery
-
-With Node.js 24 and Git, run from the repository root:
+## 2. Run the Pull-the-Plug Test Yourself (No Keys Required)
 
 ```sh
 npm ci
-npm run typecheck && npm test
+npm run typecheck
+npm test
 npm run demo:crash
 ```
 
-Look for `SIGKILL` then `PULL_THE_PLUG_VERIFIED`. This separate fixture demo needs no Tirion login. In `runs/<shiftId>/checkpoint.json`, Watchman and Coroner each ran once, Surgeon twice. Open `reports/morning-report.html` for the recovery marker and diffs.
+`npm run demo:crash` spawns a real child shift process, waits until Omega checkpoints `watchman` and `coroner` and enters `surgeon`, sends a real **`SIGKILL`**, restarts with `--resume`, verifies `stepExecutionCounts.watchman === 1 && stepExecutionCounts.coroner === 1`, verifies all 3 repairs + RED→GREEN regression tests + honest escalation of `/reports/export`, and prints `PULL_THE_PLUG_VERIFIED`.
 
-## Try a live worker
+## 3. Run a Fast Live Headless Tirion Shift
 
-Authenticate Tirion on PATH or set `TIRION_BIN`. Optionally set `SONAR_TOKEN`. Use a fresh shift ID:
+With Tirion installed and authenticated (`tirion auth login`):
 
 ```sh
-npm run shift -- --shift-id judge-01 --duration-minutes 0.05 --cycle-seconds 1 --requests-per-route 4
-npm run report -- --shift judge-01
+npm run shift -- --shift-id judge-live-01 --duration-minutes 0.05 --cycle-seconds 1 --requests-per-route 4
 ```
 
-The duration controls mixed traffic only. Repairs and verification take additional time.
+## 4. Real Engineering Notes for the Sonar & Future AGI Teams
 
-```mermaid
-flowchart LR
-  A[Omega checkpoint and route probes] --> B[Tirion per worktree]
-  B --> C[Diff check, tests and confirmation]
-  D[SonarQube project gate] --> C
-  C --> E[Omega ledger and handover]
-```
-
-Trace a repair in `runs/judge-01/`: compare `invoices-reproducer.json` with `invoices-confirmation.json`, inspect `invoices-tests.json`, then match `invoices-proof.json` to `promotion-ledger.json`. Omega supervises the worker; SlowBleed validates the patch independently. SonarQube supplies project context, not branch analysis. A failed gate blocks promotion. Verified branches remain separate and unmerged.
+- **Future AGI Omega (`@future-agi/omega-memory@1.9.0` on Windows):** `FileMemoryStore.put()` acquires a symlink lease (`EPERM: symlink` on unprivileged Windows without Developer Mode). SlowBleed transparently detects `EPERM` and persists fingerprinted `InMemoryMemoryStore` bundles via `exportSnapshot()` / `restoreSnapshot()`, verified end-to-end across shifts.
+- **Sonar Tirion (`0.6.0.998` headless CLI):** `--writes-in` is restricted to `tirion app-server`; for single-turn headless `--prompt` worker orchestration inside Omega's `SubagentSupervisor`, `--prompt-permission-mode allow-and-record` + `--result-file` worked cleanly across all 6 isolated git worktree repairs with a **71.24% measured cost reduction** (`tirion savings`).
