@@ -23,6 +23,14 @@ Regulated engineering teams cannot allow an autonomous AI agent to push unverifi
 4. **Tamper-Evident Verification Receipts:** Future AGI Omega's `createOmegaEvidenceProofReceipt`, `createGroundTruthReceipt`, and SHA-256 `createPromotionLedger` bind the pre-patch reproducer, unit-test TAP log, post-patch confirmation soak, regression test proof, and SonarQube status into a verifiable promotion chain.
 5. **Crash-Safe Long-Duration Execution:** Multi-hour burn-in runs survive host restarts or power drops via atomic per-cycle checkpoints and Omega superstep persistence — resuming cleanly without repeating finished work.
 
+## Real Open-Source Architectural Inspirations
+
+SlowBleed's bundled target (`examples/ledger-api/`) and overnight soak-verification architecture were directly inspired by real production failure modes in long-running open-source TypeScript/Node.js clinical, telemetry, and webhook infrastructure:
+
+- **[Medplum (`medplum/medplum`)](https://github.com/medplum/medplum):** Open-source TypeScript/Node.js FHIR-native clinical backend handling idempotent FHIR REST ingestion, real-time FHIR subscriptions, and webhook bots — the exact class of 24/7 Node.js service where unbounded request caches, unremoved `EventEmitter` subscription listeners on client disconnect, and unclosed retry timers accumulate silently across multi-hour shifts.
+- **[OpenICE (`mdpnp/mdpnp`)](https://github.com/mdpnp/mdpnp):** Open-source Integrated Clinical Environment middleware for bedside vital-signs monitors, ventilators, and infusion pumps — the real-world inspiration for SlowBleed's **ICU / ECG Vital-Signs Handover** and IEC 62304 continuous burn-in traceability model.
+- **Node.js 24/7 Ledger & Webhook Workers (e.g., [BullMQ](https://github.com/taskforcesh/bullmq) / Express / Fastify SSE relays):** Classic production Node.js memory-retention patterns (`Map` idempotency caches without eviction, missing `res.on("close", () => emitter.off(...))`, and dangling `setInterval` retry heartbeats) that pass unit tests cleanly and only surface under multi-hour soak loads.
+
 ## Applying SlowBleed to Your Own 24/7 Node.js Service
 
 Point SlowBleed at any standalone Node.js HTTP/telemetry repository that exposes `/metrics` (or adapt the probe mix in `src/soak-runner.ts`):
