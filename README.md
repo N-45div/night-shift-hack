@@ -13,7 +13,9 @@
 
 ## Why SlowBleed Exists
 
-Long-running 24/7 services — payment ledgers, webhook relays, IoT collectors, and clinical/ICU telemetry gateways (IEC 62304) — routinely pass every 4-second unit test in CI while leaking heap buffers, EventEmitter listeners, or dangling heartbeat timers that crash production hours into a shift.
+Long-running 24/7 services — **clinical/ICU telemetry gateways (IEC 62304 / FDA 510(k) burn-in)**, payment ledgers, webhook relays, and IoT edge collectors — routinely pass every 4-second unit test in CI while leaking heap buffers, EventEmitter listeners, or dangling heartbeat timers that OOM-crash production hours into a shift.
+
+> **Real-World Mission-Critical Fit:** See [`docs/CLINICAL_TELEMETRY_USE_CASE.md`](docs/CLINICAL_TELEMETRY_USE_CASE.md) for the full **IEC 62304 / 24/7 Clinical Telemetry Burn-In Traceability Matrix** mapping SlowBleed's isolated worktrees, SonarQube gate, `RED → GREEN` Leak Regression Test Factory, and SHA-256 Omega Promotion Ledger directly to regulated verification workflows.
 
 SlowBleed stays up overnight to catch what short CI cannot:
 1. **Watchman (`Omega` durable soak):** Drives sustained traffic across hours, records real `heapUsedMB`, `externalMB`, `listeners`, and `activeHandles` every cycle, computes OLS regression slopes + `R²`, and checkpoints atomically to disk.
