@@ -90,3 +90,11 @@ npm run shift -- --resume night-01
 # Rebuild the HTML + Markdown handover report from saved evidence:
 npm run report -- --shift night-01
 ```
+
+---
+
+## AI Tools Used
+
+- **Sonar Tirion (`0.6.0.998`, `gpt-6.3-astra` via ChatGPT provider):** Used both to audit/refactor `src/`, resolve SonarQube Cloud security issue `tssecurity:S8707` on `main`, and author documentation, AND invoked headlessly at runtime (`tirion --prompt --prompt-permission-mode allow-and-record`) by Future AGI Omega's `SubagentSupervisor` to repair leaks inside isolated git worktrees.
+- **Other AI coding tools used during development:** **OpenAI Codex CLI (`gpt-6.3-astra`)** and **Google Antigravity** assisted with initial project scaffolding, architecture iteration, and test-harness verification alongside Tirion.
+
