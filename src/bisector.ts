@@ -1,6 +1,6 @@
 import { FileMemoryStore, InMemoryMemoryStore, type MemorySnapshotBundle } from "@future-agi/omega-memory";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { burst, sample, withService } from "./soak-runner.js";
 import { classifyLeak, regress, writeJsonAtomic } from "./telemetry.js";
@@ -57,11 +57,38 @@ export async function diagnose(config: SlowBleedConfig, route: Route, signal?: A
   writeJsonAtomic(join(config.runDir, id + "-reproducer.json"), { check, samples, limits, before, classification });
   if (classification === "healthy") return finding;
   const file = join(config.runDir, id + "-episode.json");
+  const prior = await recallPriorEpisodes(config.runDir, id);
+  if (prior.ids.length) {
+    finding.recalledMemoryIds = prior.ids;
+    finding.priorLesson = prior.lesson;
+  }
   const episode = await writeEpisode(file, { scope: "global", kind: "episodic", importance: 0.9,
     tags: ["slowbleed", config.shiftId, id], content: `${route} ${description} (${classification})`,
     metadata: { shift: config.shiftId, slope: before[key].slope, rSquared: before[key].rSquared, signal: key } });
   finding.memoryId = episode.id;
   return finding;
+}
+
+async function recallPriorEpisodes(runDir: string, id: string) {
+  const parent = dirname(runDir);
+  const current = basename(runDir);
+  if (!existsSync(parent)) return { ids: [] as string[], lesson: undefined as string | undefined };
+  const ids: string[] = [];
+  let lesson: string | undefined;
+  const filename = `${id}-episode.snapshot.json`;
+  for (const entry of readdirSync(parent, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === current) continue;
+    const candidate = join(parent, entry.name, filename);
+    if (!existsSync(candidate)) continue;
+    const restored = new InMemoryMemoryStore();
+    await restored.restoreSnapshot(JSON.parse(readFileSync(candidate, "utf8")) as MemorySnapshotBundle);
+    const [record] = await restored.list();
+    if (!record) continue;
+    ids.push(record.id);
+    lesson ??= `Prior shift ${entry.name}: ${record.content}`;
+    if (ids.length >= 3) break;
+  }
+  return { ids, lesson };
 }
 
 async function writeEpisode(file: string, input: Parameters<FileMemoryStore["put"]>[0]) {

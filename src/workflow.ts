@@ -78,7 +78,8 @@ async function coroner(state: ShiftCheckpoint, signal?: AbortSignal) {
     const finding = await diagnose(state.config, route, signal);
     state.findings.push(finding);
     save(state);
-    log(state, "diagnosis", `${route} · ${finding.classification} · ${finding.description}`);
+    const recalled = finding.recalledMemoryIds?.length ? ` · recalled ${finding.recalledMemoryIds.length} Omega episodes` : "";
+    log(state, "diagnosis", `${route} · ${finding.classification} · ${finding.description}${recalled}`);
   }
 }
 

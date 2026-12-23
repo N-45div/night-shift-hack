@@ -58,11 +58,37 @@ export interface LeakFinding {
   before: LeakRegression;
   classification: Classification;
   memoryId?: string;
+  recalledMemoryIds?: string[];
+  priorLesson?: string;
+}
+export interface TirionTelemetry {
+  sessionId: string;
+  model: string;
+  toolCalls: number;
+  inputTokens: number;
+  cachedInputTokens: number;
+  outputTokens: number;
+  estimatedUsd: number;
+  summary: string;
+}
+export interface OmegaAuditSummary {
+  supersteps: number;
+  memoryEpisodes: number;
+  recalledEpisodes: number;
+  subagentSessions: number;
+  ledgerEntries: number;
+  chainValid: boolean;
 }
 export interface SonarGateResult {
   status: "OK" | "ERROR" | "UNCONFIGURED_LOCAL";
   reason: string;
   issues?: number;
+}
+export interface GeneratedTestProof {
+  file: string;
+  redOnMain: boolean;
+  greenOnBranch: boolean;
+  code: string;
 }
 export interface PatchAttempt {
   leakId: string;
@@ -77,6 +103,7 @@ export interface PatchAttempt {
   receiptId?: string;
   decisionId?: string;
   commit?: string;
+  generatedTest?: GeneratedTestProof;
   status: "pending" | "verified" | "escalated";
 }
 export interface ShiftCheckpoint {
@@ -106,4 +133,6 @@ export interface MorningReportData {
   samples: TelemetrySample[];
   events: ShiftEvent[];
   confirmations: Record<string, TelemetrySample[]>;
+  tirion?: Record<string, TirionTelemetry>;
+  audit?: OmegaAuditSummary;
 }

@@ -38,7 +38,8 @@ function cleanSandbox(root: string) {
 }
 
 async function supervise(config: SlowBleedConfig, finding: LeakFinding, patch: PatchAttempt, signal?: AbortSignal) {
-  const task = `Fix ${finding.check.route}: ${finding.description}. Edit only src/${finding.id}.mjs. ` +
+  const memoryHint = finding.priorLesson ? ` Omega memory recall: ${finding.priorLesson}.` : "";
+  const task = `Fix ${finding.check.route}: ${finding.description}.${memoryHint} Edit only src/${finding.id}.mjs. ` +
     `Preserve behavior and tests. Limit additions plus deletions to ${config.maxChangedLines}. Do not commit.`;
   const path = join(config.runDir, "subagent-sessions.json");
   const store = new InMemorySubagentSessionStore();
