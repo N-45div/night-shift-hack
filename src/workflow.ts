@@ -117,7 +117,13 @@ async function gatekeeper(state: ShiftCheckpoint, signal?: AbortSignal) {
   }
 }
 
-const tasks = { watchman, coroner, surgeon, gatekeeper, reporter: (state: ShiftCheckpoint) => generateReport(state) };
+const tasks = {
+  watchman,
+  coroner,
+  surgeon,
+  gatekeeper,
+  reporter: (state: ShiftCheckpoint, signal?: AbortSignal) => generateReport(state, signal)
+};
 
 async function execute(step: Step, state: ShiftCheckpoint, options: WorkflowOptions) {
   if (state.completedSteps.includes(step)) throw new Error(`Refusing to repeat ${step}`);

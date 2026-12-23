@@ -12,6 +12,7 @@ import type {
   TirionTelemetry
 } from "./types.js";
 import { html, markdown } from "./handover.js";
+import { deliverHandover } from "./notify.js";
 
 interface RawTirionResult {
   session_id?: string;
@@ -90,7 +91,7 @@ function publish(path: string, content: string) {
   renameSync(temp, path);
 }
 
-export function generateReport(state: ShiftCheckpoint) {
+export async function generateReport(state: ShiftCheckpoint, signal?: AbortSignal) {
   const data = readData(state);
   const page = html(data);
   const summary = markdown(data);
@@ -99,4 +100,5 @@ export function generateReport(state: ShiftCheckpoint) {
     publish(join(dir, "morning-report.html"), page);
     publish(join(dir, "morning-report.md"), summary);
   }
+  await deliverHandover(state, summary, signal);
 }

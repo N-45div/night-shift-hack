@@ -137,7 +137,7 @@ async function main() {
   if (command === "report") {
     const { values } = parseArgs({ args, options: { shift: { type: "string" } } });
     if (!values.shift) throw new Error("Expected report --shift <shiftId>");
-    generateReport(loadState(values.shift));
+    await generateReport(loadState(values.shift));
     console.log("Regenerated reports for", values.shift);
     return;
   }
