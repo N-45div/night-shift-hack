@@ -7,7 +7,7 @@
 > **Your unit tests finish in 4 seconds. Your memory leaks take 6 hours.**
 > SlowBleed is an autonomous, crash-resilient overnight soak crew and **Leak Regression Test Factory** built with **Sonar Tirion**, **Future AGI Omega**, and **SonarQube Cloud** for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift).
 
-[GitHub Repository](https://github.com/N-45div/night-shift-hack) · [SonarQube Cloud (`Passed · 0 issues`)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ Guide](JUDGES.md) · [6h 28m Morning Handover](reports/morning-report.md)
+[GitHub Repository](https://github.com/N-45div/night-shift-hack) · [Live ICU / ECG Morning Handover](https://slowbleed-handover.vercel.app) · [SonarQube Cloud (`Passed · 0 issues`)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ Guide](JUDGES.md)
 
 ---
 
