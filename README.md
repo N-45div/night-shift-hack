@@ -1,6 +1,10 @@
 # SlowBleed
 
-[WeMakeDevs Night Shift Hackathon submission](https://github.com/N-45div/night-shift-hack) · [Judges’ guide](JUDGES.md)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=N-45div_night-shift-hack&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=N-45div_night-shift-hack&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=N-45div_night-shift-hack&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack)
+
+[WeMakeDevs Night Shift Hackathon submission](https://github.com/N-45div/night-shift-hack) · [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ guide](JUDGES.md)
 
 LedgerFlow passes its unit tests while retaining invoice payloads, listeners, timers and export buffers. SlowBleed applies sustained traffic, isolates each route and checks proposed fixes against the same workload. It leaves independent Git branches for review, never a merged repair.
 
