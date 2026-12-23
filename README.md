@@ -7,7 +7,24 @@
 > **Your unit tests finish in 4 seconds. Your memory leaks take 6 hours.**
 > SlowBleed is an autonomous, crash-resilient overnight soak crew and **Leak Regression Test Factory** built with **Sonar Tirion**, **Future AGI Omega**, and **SonarQube Cloud** for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift).
 
-[GitHub Repository](https://github.com/N-45div/night-shift-hack) · [Live ICU / ECG Morning Handover](https://slowbleed-handover.vercel.app) · [SonarQube Cloud (`Passed · 0 issues`)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ Guide](JUDGES.md)
+[GitHub Repository](https://github.com/N-45div/night-shift-hack) · [Live ICU / ECG Morning Handover + Voice Note](https://slowbleed-handover.vercel.app) · [SonarQube Cloud (`Passed · 0 issues`)](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) · [Judges’ Guide](JUDGES.md)
+
+<p align="center">
+  <a href="https://slowbleed-handover.vercel.app">
+    <img src="docs/images/morning-handover.png" alt="SlowBleed 6h 28m ICU/ECG Morning Handover Dashboard with playable Morning Voice Note, Tirion Surgery Telemetry, Omega SHA-256 Audit Strip, Crash Recovery Markers, and Post-Patch Flatline" width="100%" />
+  </a>
+</p>
+
+## Judges: Verify Every Claim in 2 Minutes
+
+1. **Click the live Morning Handover + Voice Note:** [slowbleed-handover.vercel.app](https://slowbleed-handover.vercel.app) — press Play on the 0:59 audio handover, inspect the 187-cycle ECG curve, expand unified git diffs + RED→GREEN regression tests, and see why `/reports/export` was refused at 3 AM.
+2. **Inspect the 6h 28m 39s unattended log:** [`runs/night-shift-day-2026-12-23/night-shift.log`](runs/night-shift-day-2026-12-23/night-shift.log) (`187` continuous cycles, `Recovered × 3`, `12` recalled Omega memory episodes, 3 headless Tirion commits, `SonarQube OK · 0 unresolved issues`).
+3. **Check SonarQube Cloud `Red → Green` history:** [SonarCloud Activity](https://sonarcloud.io/summary/new_code?id=N-45div_night-shift-hack) — `tssecurity:S8707` caught on `main`, fixed by Tirion (`sess_ac26d1a12c878b62`, commit `8fd3015`), Quality Gate **Passed (`0` issues, `0.0%` duplications, A/A/A)**.
+4. **Run the live `SIGKILL` Pull-the-Plug test yourself (no API keys required):**
+   ```sh
+   npm ci && npm run typecheck && npm test && npm run demo:crash
+   ```
+   Look for `SIGKILL sent to <pid> during surgeon` → automatic `--resume` → `watchman: 1`, `coroner: 1`, and `PULL_THE_PLUG_VERIFIED`.
 
 ---
 
@@ -90,6 +107,15 @@ npm run shift -- --resume night-01
 # Rebuild the HTML + Markdown handover report from saved evidence:
 npm run report -- --shift night-01
 ```
+
+---
+
+## Honest Limits & Safety Boundaries
+
+- **Reference target:** The archived 6h 28m run targets our bundled `LedgerFlow` multi-endpoint Node.js API (`examples/ledger-api/`), designed to reproduce four real production leak classes (unbounded cache, dangling SSE listener, unclosed timer, external export buffer) while keeping unit tests green. Any standalone Node.js service exposing `/metrics` can be targeted via `--target <dir>`.
+- **No direct merges to `main`:** SlowBleed creates isolated `git worktree` repair branches (`slowbleed/fix-*`) and never pushes or merges to `main` without human approval.
+- **SonarQube scope:** Gatekeeper checks the live SonarQube Cloud project status (`OK · 0 unresolved issues`) on `main` and blocks promotion if the gate fails; per-branch local checks cover unit tests, confirmation soak flatline, and the generated `RED → GREEN` leak regression test.
+- **No silent band-aids:** Repairs violating the 40-line diff budget, touching test files, or requiring architectural redesign (`/reports/export`) are rejected, cleaned up, and escalated honestly.
 
 ---
 
