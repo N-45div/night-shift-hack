@@ -65,7 +65,8 @@ function checkReports(runDir: string) {
   const page = readFileSync(join(runDir, "morning-report.html"), "utf8");
   assert.match(page, /<svg[^>]*aria-label="ECG/);
   assert.match(page, /POST-PATCH CONFIRMATION FLATLINE/);
-  assert.equal(page.match(/<details>/g)?.length, 3);
+  assert.equal(page.match(/<details>/g)?.length, 6);
+  assert.match(page, /RED on main → GREEN on branch/);
   assert.match(page, /diff --git a\/src\/streams.mjs/);
   assert.doesNotMatch(page, /<script|<link/);
 }
